@@ -1,0 +1,43 @@
+=========================================
+ DOB GYAKORLÁS — ÉLŐ LEÜTÉSEK LOG
+ Dátum: 2026. 10. 30. 17:24:18  (UTC: 2026-10-30T17:24:18Z)
+ Kotta: Money_Beat_Boom_Schmack
+ BPM: 80 => 82
+=========================================
+
+[00019 ms] Hangszer: Kick | Értékelés: PONTOS | Eltérés: +19 ms
+[00169 ms] Hangszer: Hi-Hat (Cl) | Értékelés: KIHAGYOTT | Eltérés: -
+[00414 ms] Hangszer: Hi-Hat (Cl) | Értékelés: JÓ | Eltérés: +39 ms
+[00803 ms] Hangszer: Snare | Értékelés: JÓ | Eltérés: +53 ms
+[00867 ms] Hangszer: Hi-Hat (Cl) | Értékelés: KIHAGYOTT | Eltérés: -
+[01214 ms] Hangszer: Hi-Hat (Cl) | Értékelés: PONTATLAN | Eltérés: +89 ms
+[01598 ms] Hangszer: Kick | Értékelés: PONTATLAN | Eltérés: +98 ms
+[01667 ms] Hangszer: Hi-Hat (Cl) | Értékelés: KIHAGYOTT | Eltérés: -
+[01966 ms] Hangszer: Hi-Hat (Cl) | Értékelés: PONTATLAN | Eltérés: +91 ms
+[02297 ms] Hangszer: Snare | Értékelés: JÓ | Eltérés: +47 ms
+[02323 ms] Hangszer: Hi-Hat (Cl) | Értékelés: JÓ | Eltérés: +73 ms
+[02675 ms] Hangszer: Hi-Hat (Cl) | Értékelés: JÓ | Eltérés: +50 ms
+[03054 ms] Hangszer: Kick | Értékelés: JÓ | Eltérés: +54 ms
+[03166 ms] Hangszer: Hi-Hat (Cl) | Értékelés: KIHAGYOTT | Eltérés: -
+[03443 ms] Hangszer: Hi-Hat (Cl) | Értékelés: JÓ | Eltérés: +68 ms
+[03806 ms] Hangszer: Snare | Értékelés: JÓ | Eltérés: +56 ms
+[03865 ms] Hangszer: Hi-Hat (Cl) | Értékelés: KIHAGYOTT | Eltérés: -
+[04174 ms] Hangszer: Hi-Hat (Cl) | Értékelés: JÓ | Eltérés: +49 ms
+[04542 ms] Hangszer: Kick | Értékelés: JÓ | Eltérés: +42 ms
+[04665 ms] Hangszer: Hi-Hat (Cl) | Értékelés: KIHAGYOTT | Eltérés: -
+[04921 ms] Hangszer: Hi-Hat (Cl) | Értékelés: JÓ | Eltérés: +46 ms
+[05278 ms] Hangszer: Snare | Értékelés: PONTOS | Eltérés: +28 ms
+[05369 ms] Hangszer: Hi-Hat (Cl) | Értékelés: KIHAGYOTT | Eltérés: -
+[05678 ms] Hangszer: Hi-Hat (Cl) | Értékelés: JÓ | Eltérés: +53 ms
+[06169 ms] Hangszer: Hi-Hat (Cl) | Értékelés: KIHAGYOTT | Eltérés: -
+[06169 ms] Hangszer: Kick | Értékelés: KIHAGYOTT | Eltérés: -
+[06467 ms] Hangszer: Hi-Hat (Cl) | Értékelés: KIHAGYOTT | Eltérés: -
+[06867 ms] Hangszer: Hi-Hat (Cl) | Értékelés: KIHAGYOTT | Eltérés: -
+[06867 ms] Hangszer: Snare | Értékelés: KIHAGYOTT | Eltérés: -
+
+-----------------------------------------
+ Elvárt: 29 ütés | Leütött: 17 | Kihagyott: 12
+ Pontosság: 82% | Össz. pontosság: 48%
+ Átlag eltérés: 56.2 ms | Legnagyobb: 98 ms
+ 🟢 Pontos: 2 | 🟡 Jó: 12 | 🔴 Pontatlan: 3 | ⚪ Mellé: 0 | ⏭️ Kihagyott: 12
+=========================================

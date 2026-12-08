@@ -1,0 +1,826 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<drumscore version="1.0">
+  <info>
+    <title>Snare Drum Study</title>
+  </info>
+
+  <measure number="1">
+    <attributes>
+      <divisions>24</divisions>
+      <time><beats>4</beats><beat-type>4</beat-type></time>
+    </attributes>
+    <note pos="0" dur="12" voice="1" stem="up" midi="38" notehead="solid" beam="begin">
+      <unpitched><display-step>C</display-step><display-octave>5</display-octave></unpitched>
+    </note>
+    <note pos="12" dur="6" voice="1" stem="up" midi="38" notehead="solid" beam="continue">
+      <unpitched><display-step>C</display-step><display-octave>5</display-octave></unpitched>
+    </note>
+    <note pos="18" dur="6" voice="1" stem="up" midi="38" notehead="solid" beam="end">
+      <unpitched><display-step>C</display-step><display-octave>5</display-octave></unpitched>
+    </note>
+    <note pos="24" dur="12" voice="1" stem="up" midi="38" notehead="solid" beam="begin">
+      <unpitched><display-step>C</display-step><display-octave>5</display-octave></unpitched>
+    </note>
+    <note pos="36" dur="6" voice="1" stem="up" midi="38" notehead="solid" beam="continue">
+      <unpitched><display-step>C</display-step><display-octave>5</display-octave></unpitched>
+    </note>
+    <note pos="42" dur="6" voice="1" stem="up" midi="38" notehead="solid" beam="end">
+      <unpitched><display-step>C</display-step><display-octave>5</display-octave></unpitched>
+    </note>
+    <note pos="48" dur="12" voice="1" stem="up" midi="38" notehead="solid" beam="begin">
+      <unpitched><display-step>C</display-step><display-octave>5</display-octave></unpitched>
+    </note>
+    <note pos="60" dur="6" voice="1" stem="up" midi="38" notehead="solid" beam="continue">
+      <unpitched><display-step>C</display-step><display-octave>5</display-octave></unpitched>
+    </note>
+    <note pos="66" dur="6" voice="1" stem="up" midi="38" notehead="solid" beam="end">
+      <unpitched><display-step>C</display-step><display-octave>5</display-octave></unpitched>
+    </note>
+    <note pos="72" dur="12" voice="1" stem="up" midi="38" notehead="solid" beam="begin">
+      <unpitched><display-step>C</display-step><display-octave>5</display-octave></unpitched>
+    </note>
+    <note pos="84" dur="6" voice="1" stem="up" midi="38" notehead="solid" beam="continue">
+      <unpitched><display-step>C</display-step><display-octave>5</display-octave></unpitched>
+    </note>
+    <note pos="90" dur="6" voice="1" stem="up" midi="38" notehead="solid" beam="end">
+      <unpitched><display-step>C</display-step><display-octave>5</display-octave></unpitched>
+    </note>
+  </measure>
+
+  <measure number="2">
+    <attributes>
+      <divisions>24</divisions>
+      <time><beats>4</beats><beat-type>4</beat-type></time>
+    </attributes>
+    <note pos="0" dur="12" voice="1" stem="up" midi="38" notehead="solid" beam="begin">
+      <unpitched><display-step>C</display-step><display-octave>5</display-octave></unpitched>
+    </note>
+    <note pos="12" dur="6" voice="1" stem="up" midi="38" notehead="solid" beam="continue">
+      <unpitched><display-step>C</display-step><display-octave>5</display-octave></unpitched>
+    </note>
+    <note pos="18" dur="6" voice="1" stem="up" midi="38" notehead="solid" beam="end">
+      <unpitched><display-step>C</display-step><display-octave>5</display-octave></unpitched>
+    </note>
+    <note pos="24" dur="12" voice="1" stem="up" midi="38" notehead="solid" beam="begin">
+      <unpitched><display-step>C</display-step><display-octave>5</display-octave></unpitched>
+    </note>
+    <note pos="36" dur="6" voice="1" stem="up" midi="38" notehead="solid" beam="continue">
+      <unpitched><display-step>C</display-step><display-octave>5</display-octave></unpitched>
+    </note>
+    <note pos="42" dur="6" voice="1" stem="up" midi="38" notehead="solid" beam="end">
+      <unpitched><display-step>C</display-step><display-octave>5</display-octave></unpitched>
+    </note>
+    <note pos="48" dur="12" voice="1" stem="up" midi="38" notehead="solid" beam="begin">
+      <unpitched><display-step>C</display-step><display-octave>5</display-octave></unpitched>
+    </note>
+    <note pos="60" dur="6" voice="1" stem="up" midi="38" notehead="solid" beam="continue">
+      <unpitched><display-step>C</display-step><display-octave>5</display-octave></unpitched>
+    </note>
+    <note pos="66" dur="6" voice="1" stem="up" midi="38" notehead="solid" beam="end">
+      <unpitched><display-step>C</display-step><display-octave>5</display-octave></unpitched>
+    </note>
+    <note pos="72" dur="12" voice="1" stem="up" midi="38" notehead="solid" beam="begin">
+      <unpitched><display-step>C</display-step><display-octave>5</display-octave></unpitched>
+    </note>
+    <note pos="84" dur="6" voice="1" stem="up" midi="38" notehead="solid" beam="continue">
+      <unpitched><display-step>C</display-step><display-octave>5</display-octave></unpitched>
+    </note>
+    <note pos="90" dur="6" voice="1" stem="up" midi="38" notehead="solid" beam="end">
+      <unpitched><display-step>C</display-step><display-octave>5</display-octave></unpitched>
+    </note>
+  </measure>
+
+  <measure number="3">
+    <attributes>
+      <divisions>24</divisions>
+      <time><beats>4</beats><beat-type>4</beat-type></time>
+    </attributes>
+    <note pos="0" dur="12" voice="1" stem="up" midi="38" notehead="solid" beam="begin">
+      <unpitched><display-step>C</display-step><display-octave>5</display-octave></unpitched>
+    </note>
+    <note pos="12" dur="6" voice="1" stem="up" midi="38" notehead="solid" beam="continue">
+      <unpitched><display-step>C</display-step><display-octave>5</display-octave></unpitched>
+    </note>
+    <note pos="18" dur="6" voice="1" stem="up" midi="38" notehead="solid" beam="end">
+      <unpitched><display-step>C</display-step><display-octave>5</display-octave></unpitched>
+    </note>
+    <note pos="24" dur="12" voice="1" stem="up" midi="38" notehead="solid" beam="begin">
+      <unpitched><display-step>C</display-step><display-octave>5</display-octave></unpitched>
+    </note>
+    <note pos="36" dur="6" voice="1" stem="up" midi="38" notehead="solid" beam="continue">
+      <unpitched><display-step>C</display-step><display-octave>5</display-octave></unpitched>
+    </note>
+    <note pos="42" dur="6" voice="1" stem="up" midi="38" notehead="solid" beam="end">
+      <unpitched><display-step>C</display-step><display-octave>5</display-octave></unpitched>
+    </note>
+    <note pos="48" dur="24" voice="1" stem="up" midi="38" notehead="solid">
+      <unpitched><display-step>C</display-step><display-octave>5</display-octave></unpitched>
+    </note>
+    <note pos="72" dur="12" voice="1" stem="up" midi="38" notehead="solid" beam="begin">
+      <unpitched><display-step>C</display-step><display-octave>5</display-octave></unpitched>
+    </note>
+    <note pos="84" dur="6" voice="1" stem="up" midi="38" notehead="solid" beam="continue">
+      <unpitched><display-step>C</display-step><display-octave>5</display-octave></unpitched>
+    </note>
+    <note pos="90" dur="6" voice="1" stem="up" midi="38" notehead="solid" beam="end">
+      <unpitched><display-step>C</display-step><display-octave>5</display-octave></unpitched>
+    </note>
+  </measure>
+
+  <measure number="4">
+    <attributes>
+      <divisions>24</divisions>
+      <time><beats>4</beats><beat-type>4</beat-type></time>
+    </attributes>
+    <note pos="0" dur="12" voice="1" stem="up" midi="38" notehead="solid" beam="begin">
+      <unpitched><display-step>C</display-step><display-octave>5</display-octave></unpitched>
+    </note>
+    <note pos="12" dur="6" voice="1" stem="up" midi="38" notehead="solid" beam="continue">
+      <unpitched><display-step>C</display-step><display-octave>5</display-octave></unpitched>
+    </note>
+    <note pos="18" dur="6" voice="1" stem="up" midi="38" notehead="solid" beam="end">
+      <unpitched><display-step>C</display-step><display-octave>5</display-octave></unpitched>
+    </note>
+    <note pos="24" dur="12" voice="1" stem="up" midi="38" notehead="solid" beam="begin">
+      <unpitched><display-step>C</display-step><display-octave>5</display-octave></unpitched>
+    </note>
+    <note pos="36" dur="6" voice="1" stem="up" midi="38" notehead="solid" beam="continue">
+      <unpitched><display-step>C</display-step><display-octave>5</display-octave></unpitched>
+    </note>
+    <note pos="42" dur="6" voice="1" stem="up" midi="38" notehead="solid" beam="end">
+      <unpitched><display-step>C</display-step><display-octave>5</display-octave></unpitched>
+    </note>
+    <note pos="48" dur="24" voice="1" stem="up" midi="38" notehead="solid">
+      <unpitched><display-step>C</display-step><display-octave>5</display-octave></unpitched>
+    </note>
+    <note pos="72" dur="12" voice="1" stem="up" midi="38" notehead="solid" beam="begin">
+      <unpitched><display-step>C</display-step><display-octave>5</display-octave></unpitched>
+    </note>
+    <note pos="84" dur="6" voice="1" stem="up" midi="38" notehead="solid" beam="continue">
+      <unpitched><display-step>C</display-step><display-octave>5</display-octave></unpitched>
+    </note>
+    <note pos="90" dur="6" voice="1" stem="up" midi="38" notehead="solid" beam="end">
+      <unpitched><display-step>C</display-step><display-octave>5</display-octave></unpitched>
+    </note>
+  </measure>
+
+  <measure number="5">
+    <attributes>
+      <divisions>24</divisions>
+      <time><beats>4</beats><beat-type>4</beat-type></time>
+    </attributes>
+    <note pos="0" dur="24" voice="1" stem="up" midi="38" notehead="solid">
+      <unpitched><display-step>C</display-step><display-octave>5</display-octave></unpitched>
+    </note>
+    <note pos="24" dur="12" voice="1" stem="up" midi="38" notehead="solid" beam="begin">
+      <unpitched><display-step>C</display-step><display-octave>5</display-octave></unpitched>
+    </note>
+    <note pos="36" dur="6" voice="1" stem="up" midi="38" notehead="solid" beam="continue">
+      <unpitched><display-step>C</display-step><display-octave>5</display-octave></unpitched>
+    </note>
+    <note pos="42" dur="6" voice="1" stem="up" midi="38" notehead="solid" beam="end">
+      <unpitched><display-step>C</display-step><display-octave>5</display-octave></unpitched>
+    </note>
+    <note pos="48" dur="24" voice="1" stem="up" midi="38" notehead="solid">
+      <unpitched><display-step>C</display-step><display-octave>5</display-octave></unpitched>
+    </note>
+    <note pos="72" dur="12" voice="1" stem="up" midi="38" notehead="solid" beam="begin">
+      <unpitched><display-step>C</display-step><display-octave>5</display-octave></unpitched>
+    </note>
+    <note pos="84" dur="6" voice="1" stem="up" midi="38" notehead="solid" beam="continue">
+      <unpitched><display-step>C</display-step><display-octave>5</display-octave></unpitched>
+    </note>
+    <note pos="90" dur="6" voice="1" stem="up" midi="38" notehead="solid" beam="end">
+      <unpitched><display-step>C</display-step><display-octave>5</display-octave></unpitched>
+    </note>
+  </measure>
+
+  <measure number="6">
+    <attributes>
+      <divisions>24</divisions>
+      <time><beats>4</beats><beat-type>4</beat-type></time>
+    </attributes>
+    <note pos="0" dur="12" voice="1" stem="up" midi="38" notehead="solid" beam="begin">
+      <unpitched><display-step>C</display-step><display-octave>5</display-octave></unpitched>
+    </note>
+    <note pos="12" dur="6" voice="1" stem="up" midi="38" notehead="solid" beam="continue">
+      <unpitched><display-step>C</display-step><display-octave>5</display-octave></unpitched>
+    </note>
+    <note pos="18" dur="6" voice="1" stem="up" midi="38" notehead="solid" beam="end">
+      <unpitched><display-step>C</display-step><display-octave>5</display-octave></unpitched>
+    </note>
+    <note pos="24" dur="24" voice="1" stem="up" midi="38" notehead="solid">
+      <unpitched><display-step>C</display-step><display-octave>5</display-octave></unpitched>
+    </note>
+    <note pos="48" dur="12" voice="1" stem="up" midi="38" notehead="solid" beam="begin">
+      <unpitched><display-step>C</display-step><display-octave>5</display-octave></unpitched>
+    </note>
+    <note pos="60" dur="6" voice="1" stem="up" midi="38" notehead="solid" beam="continue">
+      <unpitched><display-step>C</display-step><display-octave>5</display-octave></unpitched>
+    </note>
+    <note pos="66" dur="6" voice="1" stem="up" midi="38" notehead="solid" beam="end">
+      <unpitched><display-step>C</display-step><display-octave>5</display-octave></unpitched>
+    </note>
+    <note pos="72" dur="24" voice="1" stem="up" midi="38" notehead="solid">
+      <unpitched><display-step>C</display-step><display-octave>5</display-octave></unpitched>
+    </note>
+  </measure>
+
+  <measure number="7">
+    <attributes>
+      <divisions>24</divisions>
+      <time><beats>4</beats><beat-type>4</beat-type></time>
+    </attributes>
+    <note pos="0" dur="12" voice="1" stem="up" midi="38" notehead="solid" beam="begin">
+      <unpitched><display-step>C</display-step><display-octave>5</display-octave></unpitched>
+    </note>
+    <note pos="12" dur="6" voice="1" stem="up" midi="38" notehead="solid" beam="continue">
+      <unpitched><display-step>C</display-step><display-octave>5</display-octave></unpitched>
+    </note>
+    <note pos="18" dur="6" voice="1" stem="up" midi="38" notehead="solid" beam="end">
+      <unpitched><display-step>C</display-step><display-octave>5</display-octave></unpitched>
+    </note>
+    <note pos="24" dur="12" voice="1" stem="up" midi="38" notehead="solid" beam="begin">
+      <unpitched><display-step>C</display-step><display-octave>5</display-octave></unpitched>
+    </note>
+    <note pos="36" dur="12" voice="1" stem="up" midi="38" notehead="solid" beam="end">
+      <unpitched><display-step>C</display-step><display-octave>5</display-octave></unpitched>
+    </note>
+    <note pos="48" dur="12" voice="1" stem="up" midi="38" notehead="solid" beam="begin">
+      <unpitched><display-step>C</display-step><display-octave>5</display-octave></unpitched>
+    </note>
+    <note pos="60" dur="6" voice="1" stem="up" midi="38" notehead="solid" beam="continue">
+      <unpitched><display-step>C</display-step><display-octave>5</display-octave></unpitched>
+    </note>
+    <note pos="66" dur="6" voice="1" stem="up" midi="38" notehead="solid" beam="end">
+      <unpitched><display-step>C</display-step><display-octave>5</display-octave></unpitched>
+    </note>
+    <note pos="72" dur="12" voice="1" stem="up" midi="38" notehead="solid" beam="begin">
+      <unpitched><display-step>C</display-step><display-octave>5</display-octave></unpitched>
+    </note>
+    <note pos="84" dur="12" voice="1" stem="up" midi="38" notehead="solid" beam="end">
+      <unpitched><display-step>C</display-step><display-octave>5</display-octave></unpitched>
+    </note>
+  </measure>
+
+  <measure number="8">
+    <attributes>
+      <divisions>24</divisions>
+      <time><beats>4</beats><beat-type>4</beat-type></time>
+    </attributes>
+    <note pos="0" dur="12" voice="1" stem="up" midi="38" notehead="solid" beam="begin">
+      <unpitched><display-step>C</display-step><display-octave>5</display-octave></unpitched>
+    </note>
+    <note pos="12" dur="6" voice="1" stem="up" midi="38" notehead="solid" beam="continue">
+      <unpitched><display-step>C</display-step><display-octave>5</display-octave></unpitched>
+    </note>
+    <note pos="18" dur="6" voice="1" stem="up" midi="38" notehead="solid" beam="end">
+      <unpitched><display-step>C</display-step><display-octave>5</display-octave></unpitched>
+    </note>
+    <note pos="24" dur="12" voice="1" stem="up" midi="38" notehead="solid" beam="begin">
+      <unpitched><display-step>C</display-step><display-octave>5</display-octave></unpitched>
+    </note>
+    <note pos="36" dur="12" voice="1" stem="up" midi="38" notehead="solid" beam="end">
+      <unpitched><display-step>C</display-step><display-octave>5</display-octave></unpitched>
+    </note>
+    <note pos="48" dur="12" voice="1" stem="up" midi="38" notehead="solid" beam="begin">
+      <unpitched><display-step>C</display-step><display-octave>5</display-octave></unpitched>
+    </note>
+    <note pos="60" dur="12" voice="1" stem="up" midi="38" notehead="solid" beam="end">
+      <unpitched><display-step>C</display-step><display-octave>5</display-octave></unpitched>
+    </note>
+    <note pos="72" dur="12" voice="1" stem="up" midi="38" notehead="solid" beam="begin">
+      <unpitched><display-step>C</display-step><display-octave>5</display-octave></unpitched>
+    </note>
+    <note pos="84" dur="6" voice="1" stem="up" midi="38" notehead="solid" beam="continue">
+      <unpitched><display-step>C</display-step><display-octave>5</display-octave></unpitched>
+    </note>
+    <note pos="90" dur="6" voice="1" stem="up" midi="38" notehead="solid" beam="end">
+      <unpitched><display-step>C</display-step><display-octave>5</display-octave></unpitched>
+    </note>
+  </measure>
+
+  <measure number="9">
+    <attributes>
+      <divisions>24</divisions>
+      <time><beats>4</beats><beat-type>4</beat-type></time>
+    </attributes>
+    <note pos="0" dur="12" voice="1" stem="up" midi="38" notehead="solid" beam="begin">
+      <unpitched><display-step>C</display-step><display-octave>5</display-octave></unpitched>
+    </note>
+    <note pos="12" dur="6" voice="1" stem="up" midi="38" notehead="solid" beam="continue">
+      <unpitched><display-step>C</display-step><display-octave>5</display-octave></unpitched>
+    </note>
+    <note pos="18" dur="6" voice="1" stem="up" midi="38" notehead="solid" beam="end">
+      <unpitched><display-step>C</display-step><display-octave>5</display-octave></unpitched>
+    </note>
+    <note pos="24" dur="12" voice="1" stem="up" midi="38" notehead="solid" beam="begin">
+      <unpitched><display-step>C</display-step><display-octave>5</display-octave></unpitched>
+    </note>
+    <note pos="36" dur="12" voice="1" stem="up" midi="38" notehead="solid" beam="end">
+      <unpitched><display-step>C</display-step><display-octave>5</display-octave></unpitched>
+    </note>
+    <note pos="48" dur="12" voice="1" stem="up" midi="38" notehead="solid" beam="begin">
+      <unpitched><display-step>C</display-step><display-octave>5</display-octave></unpitched>
+    </note>
+    <note pos="60" dur="12" voice="1" stem="up" midi="38" notehead="solid" beam="end">
+      <unpitched><display-step>C</display-step><display-octave>5</display-octave></unpitched>
+    </note>
+    <note pos="72" dur="12" voice="1" stem="up" midi="38" notehead="solid" beam="begin">
+      <unpitched><display-step>C</display-step><display-octave>5</display-octave></unpitched>
+    </note>
+    <note pos="84" dur="6" voice="1" stem="up" midi="38" notehead="solid" beam="continue">
+      <unpitched><display-step>C</display-step><display-octave>5</display-octave></unpitched>
+    </note>
+    <note pos="90" dur="6" voice="1" stem="up" midi="38" notehead="solid" beam="end">
+      <unpitched><display-step>C</display-step><display-octave>5</display-octave></unpitched>
+    </note>
+  </measure>
+
+  <measure number="10">
+    <attributes>
+      <divisions>24</divisions>
+      <time><beats>4</beats><beat-type>4</beat-type></time>
+    </attributes>
+    <note pos="0" dur="12" voice="1" stem="up" midi="38" notehead="solid" beam="begin">
+      <unpitched><display-step>C</display-step><display-octave>5</display-octave></unpitched>
+    </note>
+    <note pos="12" dur="12" voice="1" stem="up" midi="38" notehead="solid" beam="end">
+      <unpitched><display-step>C</display-step><display-octave>5</display-octave></unpitched>
+    </note>
+    <note pos="24" dur="12" voice="1" stem="up" midi="38" notehead="solid" beam="begin">
+      <unpitched><display-step>C</display-step><display-octave>5</display-octave></unpitched>
+    </note>
+    <note pos="36" dur="12" voice="1" stem="up" midi="38" notehead="solid" beam="end">
+      <unpitched><display-step>C</display-step><display-octave>5</display-octave></unpitched>
+    </note>
+    <note pos="48" dur="12" voice="1" stem="up" midi="38" notehead="solid" beam="begin">
+      <unpitched><display-step>C</display-step><display-octave>5</display-octave></unpitched>
+    </note>
+    <note pos="60" dur="6" voice="1" stem="up" midi="38" notehead="solid" beam="continue">
+      <unpitched><display-step>C</display-step><display-octave>5</display-octave></unpitched>
+    </note>
+    <note pos="66" dur="6" voice="1" stem="up" midi="38" notehead="solid" beam="end">
+      <unpitched><display-step>C</display-step><display-octave>5</display-octave></unpitched>
+    </note>
+    <note pos="72" dur="12" voice="1" stem="up" midi="38" notehead="solid" beam="begin">
+      <unpitched><display-step>C</display-step><display-octave>5</display-octave></unpitched>
+    </note>
+    <note pos="84" dur="12" voice="1" stem="up" midi="38" notehead="solid" beam="end">
+      <unpitched><display-step>C</display-step><display-octave>5</display-octave></unpitched>
+    </note>
+  </measure>
+
+  <measure number="11">
+    <attributes>
+      <divisions>24</divisions>
+      <time><beats>4</beats><beat-type>4</beat-type></time>
+    </attributes>
+    <note pos="0" dur="24" voice="1" stem="up" midi="38" notehead="solid">
+      <unpitched><display-step>C</display-step><display-octave>5</display-octave></unpitched>
+    </note>
+    <note pos="24" dur="12" voice="1" stem="up" midi="38" notehead="solid" beam="begin">
+      <unpitched><display-step>C</display-step><display-octave>5</display-octave></unpitched>
+    </note>
+    <note pos="36" dur="12" voice="1" stem="up" midi="38" notehead="solid" beam="end">
+      <unpitched><display-step>C</display-step><display-octave>5</display-octave></unpitched>
+    </note>
+    <note pos="48" dur="12" voice="1" stem="up" midi="38" notehead="solid" beam="begin">
+      <unpitched><display-step>C</display-step><display-octave>5</display-octave></unpitched>
+    </note>
+    <note pos="60" dur="6" voice="1" stem="up" midi="38" notehead="solid" beam="continue">
+      <unpitched><display-step>C</display-step><display-octave>5</display-octave></unpitched>
+    </note>
+    <note pos="66" dur="6" voice="1" stem="up" midi="38" notehead="solid" beam="end">
+      <unpitched><display-step>C</display-step><display-octave>5</display-octave></unpitched>
+    </note>
+    <note pos="72" dur="12" voice="1" stem="up" midi="38" notehead="solid" beam="begin">
+      <unpitched><display-step>C</display-step><display-octave>5</display-octave></unpitched>
+    </note>
+    <note pos="84" dur="12" voice="1" stem="up" midi="38" notehead="solid" beam="end">
+      <unpitched><display-step>C</display-step><display-octave>5</display-octave></unpitched>
+    </note>
+  </measure>
+
+  <measure number="12">
+    <attributes>
+      <divisions>24</divisions>
+      <time><beats>4</beats><beat-type>4</beat-type></time>
+    </attributes>
+    <note pos="0" dur="12" voice="1" stem="up" midi="38" notehead="solid" beam="begin">
+      <unpitched><display-step>C</display-step><display-octave>5</display-octave></unpitched>
+    </note>
+    <note pos="12" dur="12" voice="1" stem="up" midi="38" notehead="solid" beam="end">
+      <unpitched><display-step>C</display-step><display-octave>5</display-octave></unpitched>
+    </note>
+    <note pos="24" dur="12" voice="1" stem="up" midi="38" notehead="solid" beam="begin">
+      <unpitched><display-step>C</display-step><display-octave>5</display-octave></unpitched>
+    </note>
+    <note pos="36" dur="12" voice="1" stem="up" midi="38" notehead="solid" beam="end">
+      <unpitched><display-step>C</display-step><display-octave>5</display-octave></unpitched>
+    </note>
+    <note pos="48" dur="12" voice="1" stem="up" midi="38" notehead="solid" beam="begin">
+      <unpitched><display-step>C</display-step><display-octave>5</display-octave></unpitched>
+    </note>
+    <note pos="60" dur="6" voice="1" stem="up" midi="38" notehead="solid" beam="continue">
+      <unpitched><display-step>C</display-step><display-octave>5</display-octave></unpitched>
+    </note>
+    <note pos="66" dur="6" voice="1" stem="up" midi="38" notehead="solid" beam="end">
+      <unpitched><display-step>C</display-step><display-octave>5</display-octave></unpitched>
+    </note>
+    <note pos="72" dur="12" voice="1" stem="up" midi="38" notehead="solid" beam="begin">
+      <unpitched><display-step>C</display-step><display-octave>5</display-octave></unpitched>
+    </note>
+    <note pos="84" dur="6" voice="1" stem="up" midi="38" notehead="solid" beam="continue">
+      <unpitched><display-step>C</display-step><display-octave>5</display-octave></unpitched>
+    </note>
+    <note pos="90" dur="6" voice="1" stem="up" midi="38" notehead="solid" beam="end">
+      <unpitched><display-step>C</display-step><display-octave>5</display-octave></unpitched>
+    </note>
+  </measure>
+
+  <measure number="13">
+    <attributes>
+      <divisions>24</divisions>
+      <time><beats>4</beats><beat-type>4</beat-type></time>
+    </attributes>
+    <note pos="0" dur="12" voice="1" stem="up" midi="38" notehead="solid" beam="begin">
+      <unpitched><display-step>C</display-step><display-octave>5</display-octave></unpitched>
+    </note>
+    <note pos="12" dur="6" voice="1" stem="up" midi="38" notehead="solid" beam="continue">
+      <unpitched><display-step>C</display-step><display-octave>5</display-octave></unpitched>
+    </note>
+    <note pos="18" dur="6" voice="1" stem="up" midi="38" notehead="solid" beam="end">
+      <unpitched><display-step>C</display-step><display-octave>5</display-octave></unpitched>
+    </note>
+    <note pos="24" dur="12" voice="1" stem="up" midi="38" notehead="solid" beam="begin">
+      <unpitched><display-step>C</display-step><display-octave>5</display-octave></unpitched>
+    </note>
+    <note pos="36" dur="12" voice="1" stem="up" midi="38" notehead="solid" beam="end">
+      <unpitched><display-step>C</display-step><display-octave>5</display-octave></unpitched>
+    </note>
+    <note pos="48" dur="12" voice="1" stem="up" midi="38" notehead="solid" beam="begin">
+      <unpitched><display-step>C</display-step><display-octave>5</display-octave></unpitched>
+    </note>
+    <note pos="60" dur="6" voice="1" stem="up" midi="38" notehead="solid" beam="continue">
+      <unpitched><display-step>C</display-step><display-octave>5</display-octave></unpitched>
+    </note>
+    <note pos="66" dur="6" voice="1" stem="up" midi="38" notehead="solid" beam="end">
+      <unpitched><display-step>C</display-step><display-octave>5</display-octave></unpitched>
+    </note>
+    <note pos="72" dur="24" voice="1" stem="up" midi="38" notehead="solid">
+      <unpitched><display-step>C</display-step><display-octave>5</display-octave></unpitched>
+    </note>
+  </measure>
+
+  <measure number="14">
+    <attributes>
+      <divisions>24</divisions>
+      <time><beats>4</beats><beat-type>4</beat-type></time>
+    </attributes>
+    <note pos="0" dur="12" voice="1" stem="up" midi="38" notehead="solid" beam="begin">
+      <unpitched><display-step>C</display-step><display-octave>5</display-octave></unpitched>
+    </note>
+    <note pos="12" dur="12" voice="1" stem="up" midi="38" notehead="solid" beam="end">
+      <unpitched><display-step>C</display-step><display-octave>5</display-octave></unpitched>
+    </note>
+    <note pos="24" dur="24" voice="1" stem="up" midi="38" notehead="solid">
+      <unpitched><display-step>C</display-step><display-octave>5</display-octave></unpitched>
+    </note>
+    <note pos="48" dur="12" voice="1" stem="up" midi="38" notehead="solid" beam="begin">
+      <unpitched><display-step>C</display-step><display-octave>5</display-octave></unpitched>
+    </note>
+    <note pos="60" dur="12" voice="1" stem="up" midi="38" notehead="solid" beam="end">
+      <unpitched><display-step>C</display-step><display-octave>5</display-octave></unpitched>
+    </note>
+    <note pos="72" dur="12" voice="1" stem="up" midi="38" notehead="solid" beam="begin">
+      <unpitched><display-step>C</display-step><display-octave>5</display-octave></unpitched>
+    </note>
+    <note pos="84" dur="6" voice="1" stem="up" midi="38" notehead="solid" beam="continue">
+      <unpitched><display-step>C</display-step><display-octave>5</display-octave></unpitched>
+    </note>
+    <note pos="90" dur="6" voice="1" stem="up" midi="38" notehead="solid" beam="end">
+      <unpitched><display-step>C</display-step><display-octave>5</display-octave></unpitched>
+    </note>
+  </measure>
+
+  <measure number="15">
+    <attributes>
+      <divisions>24</divisions>
+      <time><beats>4</beats><beat-type>4</beat-type></time>
+    </attributes>
+    <note pos="0" dur="12" voice="1" stem="up" midi="38" notehead="solid" beam="begin">
+      <unpitched><display-step>C</display-step><display-octave>5</display-octave></unpitched>
+    </note>
+    <note pos="12" dur="6" voice="1" stem="up" midi="38" notehead="solid" beam="continue">
+      <unpitched><display-step>C</display-step><display-octave>5</display-octave></unpitched>
+    </note>
+    <note pos="18" dur="6" voice="1" stem="up" midi="38" notehead="solid" beam="end">
+      <unpitched><display-step>C</display-step><display-octave>5</display-octave></unpitched>
+    </note>
+    <note pos="24" dur="24" voice="1" stem="up" midi="38" notehead="solid">
+      <unpitched><display-step>C</display-step><display-octave>5</display-octave></unpitched>
+    </note>
+    <note pos="48" dur="12" voice="1" stem="up" midi="38" notehead="solid" beam="begin">
+      <unpitched><display-step>C</display-step><display-octave>5</display-octave></unpitched>
+    </note>
+    <note pos="60" dur="6" voice="1" stem="up" midi="38" notehead="solid" beam="continue">
+      <unpitched><display-step>C</display-step><display-octave>5</display-octave></unpitched>
+    </note>
+    <note pos="66" dur="6" voice="1" stem="up" midi="38" notehead="solid" beam="end">
+      <unpitched><display-step>C</display-step><display-octave>5</display-octave></unpitched>
+    </note>
+    <note pos="72" dur="12" voice="1" stem="up" midi="38" notehead="solid" beam="begin">
+      <unpitched><display-step>C</display-step><display-octave>5</display-octave></unpitched>
+    </note>
+    <note pos="84" dur="12" voice="1" stem="up" midi="38" notehead="solid" beam="end">
+      <unpitched><display-step>C</display-step><display-octave>5</display-octave></unpitched>
+    </note>
+  </measure>
+
+  <measure number="16">
+    <attributes>
+      <divisions>24</divisions>
+      <time><beats>4</beats><beat-type>4</beat-type></time>
+    </attributes>
+    <note pos="0" dur="24" voice="1" stem="up" midi="38" notehead="solid">
+      <unpitched><display-step>C</display-step><display-octave>5</display-octave></unpitched>
+    </note>
+    <note pos="24" dur="12" voice="1" stem="up" midi="38" notehead="solid" beam="begin">
+      <unpitched><display-step>C</display-step><display-octave>5</display-octave></unpitched>
+    </note>
+    <note pos="36" dur="12" voice="1" stem="up" midi="38" notehead="solid" beam="end">
+      <unpitched><display-step>C</display-step><display-octave>5</display-octave></unpitched>
+    </note>
+    <note pos="48" dur="12" voice="1" stem="up" midi="38" notehead="solid" beam="begin">
+      <unpitched><display-step>C</display-step><display-octave>5</display-octave></unpitched>
+    </note>
+    <note pos="60" dur="6" voice="1" stem="up" midi="38" notehead="solid" beam="continue">
+      <unpitched><display-step>C</display-step><display-octave>5</display-octave></unpitched>
+    </note>
+    <note pos="66" dur="6" voice="1" stem="up" midi="38" notehead="solid" beam="end">
+      <unpitched><display-step>C</display-step><display-octave>5</display-octave></unpitched>
+    </note>
+    <note pos="72" dur="24" voice="1" stem="up" midi="38" notehead="solid">
+      <unpitched><display-step>C</display-step><display-octave>5</display-octave></unpitched>
+    </note>
+  </measure>
+
+  <measure number="17">
+    <attributes>
+      <divisions>24</divisions>
+      <time><beats>4</beats><beat-type>4</beat-type></time>
+    </attributes>
+    <note pos="0" dur="24" voice="1" stem="up" midi="38" notehead="solid">
+      <unpitched><display-step>C</display-step><display-octave>5</display-octave></unpitched>
+    </note>
+    <note pos="24" dur="12" voice="1" stem="up" midi="38" notehead="solid" beam="begin">
+      <unpitched><display-step>C</display-step><display-octave>5</display-octave></unpitched>
+    </note>
+    <note pos="36" dur="12" voice="1" stem="up" midi="38" notehead="solid" beam="end">
+      <unpitched><display-step>C</display-step><display-octave>5</display-octave></unpitched>
+    </note>
+    <note pos="48" dur="12" voice="1" stem="up" midi="38" notehead="solid" beam="begin">
+      <unpitched><display-step>C</display-step><display-octave>5</display-octave></unpitched>
+    </note>
+    <note pos="60" dur="6" voice="1" stem="up" midi="38" notehead="solid" beam="continue">
+      <unpitched><display-step>C</display-step><display-octave>5</display-octave></unpitched>
+    </note>
+    <note pos="66" dur="6" voice="1" stem="up" midi="38" notehead="solid" beam="end">
+      <unpitched><display-step>C</display-step><display-octave>5</display-octave></unpitched>
+    </note>
+    <note pos="72" dur="24" voice="1" stem="up" midi="38" notehead="solid">
+      <unpitched><display-step>C</display-step><display-octave>5</display-octave></unpitched>
+    </note>
+  </measure>
+
+  <measure number="18">
+    <attributes>
+      <divisions>24</divisions>
+      <time><beats>4</beats><beat-type>4</beat-type></time>
+    </attributes>
+    <note pos="0" dur="12" voice="1" stem="up" midi="38" notehead="solid" beam="begin">
+      <unpitched><display-step>C</display-step><display-octave>5</display-octave></unpitched>
+    </note>
+    <note pos="12" dur="12" voice="1" stem="up" midi="38" notehead="solid" beam="end">
+      <unpitched><display-step>C</display-step><display-octave>5</display-octave></unpitched>
+    </note>
+    <note pos="24" dur="12" voice="1" stem="up" midi="38" notehead="solid" beam="begin">
+      <unpitched><display-step>C</display-step><display-octave>5</display-octave></unpitched>
+    </note>
+    <note pos="36" dur="6" voice="1" stem="up" midi="38" notehead="solid" beam="continue">
+      <unpitched><display-step>C</display-step><display-octave>5</display-octave></unpitched>
+    </note>
+    <note pos="42" dur="6" voice="1" stem="up" midi="38" notehead="solid" beam="end">
+      <unpitched><display-step>C</display-step><display-octave>5</display-octave></unpitched>
+    </note>
+    <note pos="48" dur="24" voice="1" stem="up" midi="38" notehead="solid">
+      <unpitched><display-step>C</display-step><display-octave>5</display-octave></unpitched>
+    </note>
+    <note pos="72" dur="12" voice="1" stem="up" midi="38" notehead="solid" beam="begin">
+      <unpitched><display-step>C</display-step><display-octave>5</display-octave></unpitched>
+    </note>
+    <note pos="84" dur="12" voice="1" stem="up" midi="38" notehead="solid" beam="end">
+      <unpitched><display-step>C</display-step><display-octave>5</display-octave></unpitched>
+    </note>
+  </measure>
+
+  <measure number="19">
+    <attributes>
+      <divisions>24</divisions>
+      <time><beats>4</beats><beat-type>4</beat-type></time>
+    </attributes>
+    <note pos="0" dur="24" voice="1" stem="up" midi="38" notehead="solid">
+      <unpitched><display-step>C</display-step><display-octave>5</display-octave></unpitched>
+    </note>
+    <note pos="24" dur="12" voice="1" stem="up" midi="38" notehead="solid" beam="begin">
+      <unpitched><display-step>C</display-step><display-octave>5</display-octave></unpitched>
+    </note>
+    <note pos="36" dur="12" voice="1" stem="up" midi="38" notehead="solid" beam="end">
+      <unpitched><display-step>C</display-step><display-octave>5</display-octave></unpitched>
+    </note>
+    <note pos="48" dur="12" voice="1" stem="up" midi="38" notehead="solid" beam="begin">
+      <unpitched><display-step>C</display-step><display-octave>5</display-octave></unpitched>
+    </note>
+    <note pos="60" dur="6" voice="1" stem="up" midi="38" notehead="solid" beam="continue">
+      <unpitched><display-step>C</display-step><display-octave>5</display-octave></unpitched>
+    </note>
+    <note pos="66" dur="6" voice="1" stem="up" midi="38" notehead="solid" beam="end">
+      <unpitched><display-step>C</display-step><display-octave>5</display-octave></unpitched>
+    </note>
+    <note pos="72" dur="12" voice="1" stem="up" midi="38" notehead="solid" beam="begin">
+      <unpitched><display-step>C</display-step><display-octave>5</display-octave></unpitched>
+    </note>
+    <note pos="84" dur="6" voice="1" stem="up" midi="38" notehead="solid" beam="continue">
+      <unpitched><display-step>C</display-step><display-octave>5</display-octave></unpitched>
+    </note>
+    <note pos="90" dur="6" voice="1" stem="up" midi="38" notehead="solid" beam="end">
+      <unpitched><display-step>C</display-step><display-octave>5</display-octave></unpitched>
+    </note>
+  </measure>
+
+  <measure number="20">
+    <attributes>
+      <divisions>24</divisions>
+      <time><beats>4</beats><beat-type>4</beat-type></time>
+    </attributes>
+    <note pos="0" dur="12" voice="1" stem="up" midi="38" notehead="solid" beam="begin">
+      <unpitched><display-step>C</display-step><display-octave>5</display-octave></unpitched>
+    </note>
+    <note pos="12" dur="12" voice="1" stem="up" midi="38" notehead="solid" beam="end">
+      <unpitched><display-step>C</display-step><display-octave>5</display-octave></unpitched>
+    </note>
+    <note pos="24" dur="24" voice="1" stem="up" midi="38" notehead="solid">
+      <unpitched><display-step>C</display-step><display-octave>5</display-octave></unpitched>
+    </note>
+    <note pos="48" dur="12" voice="1" stem="up" midi="38" notehead="solid" beam="begin">
+      <unpitched><display-step>C</display-step><display-octave>5</display-octave></unpitched>
+    </note>
+    <note pos="60" dur="12" voice="1" stem="up" midi="38" notehead="solid" beam="end">
+      <unpitched><display-step>C</display-step><display-octave>5</display-octave></unpitched>
+    </note>
+    <note pos="72" dur="12" voice="1" stem="up" midi="38" notehead="solid" beam="begin">
+      <unpitched><display-step>C</display-step><display-octave>5</display-octave></unpitched>
+    </note>
+    <note pos="84" dur="6" voice="1" stem="up" midi="38" notehead="solid" beam="continue">
+      <unpitched><display-step>C</display-step><display-octave>5</display-octave></unpitched>
+    </note>
+    <note pos="90" dur="6" voice="1" stem="up" midi="38" notehead="solid" beam="end">
+      <unpitched><display-step>C</display-step><display-octave>5</display-octave></unpitched>
+    </note>
+  </measure>
+
+  <measure number="21">
+    <attributes>
+      <divisions>24</divisions>
+      <time><beats>4</beats><beat-type>4</beat-type></time>
+    </attributes>
+    <note pos="0" dur="12" voice="1" stem="up" midi="38" notehead="solid" beam="begin">
+      <unpitched><display-step>C</display-step><display-octave>5</display-octave></unpitched>
+    </note>
+    <note pos="12" dur="6" voice="1" stem="up" midi="38" notehead="solid" beam="continue">
+      <unpitched><display-step>C</display-step><display-octave>5</display-octave></unpitched>
+    </note>
+    <note pos="18" dur="6" voice="1" stem="up" midi="38" notehead="solid" beam="end">
+      <unpitched><display-step>C</display-step><display-octave>5</display-octave></unpitched>
+    </note>
+    <note pos="24" dur="12" voice="1" stem="up" midi="38" notehead="solid" beam="begin">
+      <unpitched><display-step>C</display-step><display-octave>5</display-octave></unpitched>
+    </note>
+    <note pos="36" dur="12" voice="1" stem="up" midi="38" notehead="solid" beam="end">
+      <unpitched><display-step>C</display-step><display-octave>5</display-octave></unpitched>
+    </note>
+    <note pos="48" dur="24" voice="1" stem="up" midi="38" notehead="solid">
+      <unpitched><display-step>C</display-step><display-octave>5</display-octave></unpitched>
+    </note>
+    <note pos="72" dur="12" voice="1" stem="up" midi="38" notehead="solid" beam="begin">
+      <unpitched><display-step>C</display-step><display-octave>5</display-octave></unpitched>
+    </note>
+    <note pos="84" dur="12" voice="1" stem="up" midi="38" notehead="solid" beam="end">
+      <unpitched><display-step>C</display-step><display-octave>5</display-octave></unpitched>
+    </note>
+  </measure>
+
+  <measure number="22">
+    <attributes>
+      <divisions>24</divisions>
+      <time><beats>4</beats><beat-type>4</beat-type></time>
+    </attributes>
+    <note pos="0" dur="12" voice="1" stem="up" midi="38" notehead="solid" beam="begin">
+      <unpitched><display-step>C</display-step><display-octave>5</display-octave></unpitched>
+    </note>
+    <note pos="12" dur="6" voice="1" stem="up" midi="38" notehead="solid" beam="continue">
+      <unpitched><display-step>C</display-step><display-octave>5</display-octave></unpitched>
+    </note>
+    <note pos="18" dur="6" voice="1" stem="up" midi="38" notehead="solid" beam="end">
+      <unpitched><display-step>C</display-step><display-octave>5</display-octave></unpitched>
+    </note>
+    <note pos="24" dur="12" voice="1" stem="up" midi="38" notehead="solid" beam="begin">
+      <unpitched><display-step>C</display-step><display-octave>5</display-octave></unpitched>
+    </note>
+    <note pos="36" dur="6" voice="1" stem="up" midi="38" notehead="solid" beam="continue">
+      <unpitched><display-step>C</display-step><display-octave>5</display-octave></unpitched>
+    </note>
+    <note pos="42" dur="6" voice="1" stem="up" midi="38" notehead="solid" beam="end">
+      <unpitched><display-step>C</display-step><display-octave>5</display-octave></unpitched>
+    </note>
+    <note pos="48" dur="24" voice="1" stem="up" midi="38" notehead="solid">
+      <unpitched><display-step>C</display-step><display-octave>5</display-octave></unpitched>
+    </note>
+    <note pos="72" dur="12" voice="1" stem="up" midi="38" notehead="solid" beam="begin">
+      <unpitched><display-step>C</display-step><display-octave>5</display-octave></unpitched>
+    </note>
+    <note pos="84" dur="12" voice="1" stem="up" midi="38" notehead="solid" beam="end">
+      <unpitched><display-step>C</display-step><display-octave>5</display-octave></unpitched>
+    </note>
+  </measure>
+
+  <measure number="23">
+    <attributes>
+      <divisions>24</divisions>
+      <time><beats>4</beats><beat-type>4</beat-type></time>
+    </attributes>
+    <note pos="0" dur="12" voice="1" stem="up" midi="38" notehead="solid" beam="begin">
+      <unpitched><display-step>C</display-step><display-octave>5</display-octave></unpitched>
+    </note>
+    <note pos="12" dur="12" voice="1" stem="up" midi="38" notehead="solid" beam="end">
+      <unpitched><display-step>C</display-step><display-octave>5</display-octave></unpitched>
+    </note>
+    <note pos="24" dur="12" voice="1" stem="up" midi="38" notehead="solid" beam="begin">
+      <unpitched><display-step>C</display-step><display-octave>5</display-octave></unpitched>
+    </note>
+    <note pos="36" dur="6" voice="1" stem="up" midi="38" notehead="solid" beam="continue">
+      <unpitched><display-step>C</display-step><display-octave>5</display-octave></unpitched>
+    </note>
+    <note pos="42" dur="6" voice="1" stem="up" midi="38" notehead="solid" beam="end">
+      <unpitched><display-step>C</display-step><display-octave>5</display-octave></unpitched>
+    </note>
+    <note pos="48" dur="12" voice="1" stem="up" midi="38" notehead="solid" beam="begin">
+      <unpitched><display-step>C</display-step><display-octave>5</display-octave></unpitched>
+    </note>
+    <note pos="60" dur="6" voice="1" stem="up" midi="38" notehead="solid" beam="continue">
+      <unpitched><display-step>C</display-step><display-octave>5</display-octave></unpitched>
+    </note>
+    <note pos="66" dur="6" voice="1" stem="up" midi="38" notehead="solid" beam="end">
+      <unpitched><display-step>C</display-step><display-octave>5</display-octave></unpitched>
+    </note>
+    <note pos="72" dur="12" voice="1" stem="up" midi="38" notehead="solid" beam="begin">
+      <unpitched><display-step>C</display-step><display-octave>5</display-octave></unpitched>
+    </note>
+    <note pos="84" dur="12" voice="1" stem="up" midi="38" notehead="solid" beam="end">
+      <unpitched><display-step>C</display-step><display-octave>5</display-octave></unpitched>
+    </note>
+  </measure>
+
+  <measure number="24">
+    <attributes>
+      <divisions>24</divisions>
+      <time><beats>4</beats><beat-type>4</beat-type></time>
+    </attributes>
+    <note pos="0" dur="12" voice="1" stem="up" midi="38" notehead="solid" beam="begin">
+      <unpitched><display-step>C</display-step><display-octave>5</display-octave></unpitched>
+    </note>
+    <note pos="12" dur="6" voice="1" stem="up" midi="38" notehead="solid" beam="continue">
+      <unpitched><display-step>C</display-step><display-octave>5</display-octave></unpitched>
+    </note>
+    <note pos="18" dur="6" voice="1" stem="up" midi="38" notehead="solid" beam="end">
+      <unpitched><display-step>C</display-step><display-octave>5</display-octave></unpitched>
+    </note>
+    <note pos="24" dur="12" voice="1" stem="up" midi="38" notehead="solid" beam="begin">
+      <unpitched><display-step>C</display-step><display-octave>5</display-octave></unpitched>
+    </note>
+    <note pos="36" dur="6" voice="1" stem="up" midi="38" notehead="solid" beam="continue">
+      <unpitched><display-step>C</display-step><display-octave>5</display-octave></unpitched>
+    </note>
+    <note pos="42" dur="6" voice="1" stem="up" midi="38" notehead="solid" beam="end">
+      <unpitched><display-step>C</display-step><display-octave>5</display-octave></unpitched>
+    </note>
+    <note pos="48" dur="24" voice="1" stem="up" midi="38" notehead="solid">
+      <unpitched><display-step>C</display-step><display-octave>5</display-octave></unpitched>
+    </note>
+    <note pos="72" dur="24" voice="1" stem="up" midi="38" notehead="solid">
+      <unpitched><display-step>C</display-step><display-octave>5</display-octave></unpitched>
+    </note>
+  </measure>
+
+</drumscore>

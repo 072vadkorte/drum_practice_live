@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dob Gyakorló</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🥁</text></svg>">
+    <link rel="stylesheet" href="css/style.css?v=33">
+</head>
+<body>
+
+    <!-- NYIL-SPRITE a Tempó gombokhoz: a matematikai ≪ ≫ stílusában.
+         Egy nyíl: két ferde szár (hegy). A hegy x-ben KESKENY (vékony
+         megjelenés), y-ban MAGAS. A viewBox magas (32), hogy a nyilak
+         hosszúak lehessenek. A nyilak EGYMÁS MELLETT (hézaggal), de EGY
+         blokként. A jobb oldaliak tükrözöttek. -->
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+        <defs>
+            <g id="arrowL1" fill="none" stroke="currentColor" stroke-width="2.6"
+               stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 1 L5 16 L12 31"></path>
+            </g>
+            <g id="arrowL2" fill="none" stroke="currentColor" stroke-width="2.6"
+               stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 1 L5 16 L12 31"></path>
+                <path d="M20 1 L13 16 L20 31"></path>
+            </g>
+            <g id="arrowL3" fill="none" stroke="currentColor" stroke-width="2.6"
+               stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 1 L5 16 L12 31"></path>
+                <path d="M20 1 L13 16 L20 31"></path>
+                <path d="M28 1 L21 16 L28 31"></path>
+            </g>
+            <g id="arrowR1" fill="none" stroke="currentColor" stroke-width="2.6"
+               stroke-linecap="round" stroke-linejoin="round">
+                <path d="M18 1 L25 16 L18 31"></path>
+            </g>
+            <g id="arrowR2" fill="none" stroke="currentColor" stroke-width="2.6"
+               stroke-linecap="round" stroke-linejoin="round">
+                <path d="M18 1 L25 16 L18 31"></path>
+                <path d="M10 1 L17 16 L10 31"></path>
+            </g>
+            <g id="arrowR3" fill="none" stroke="currentColor" stroke-width="2.6"
+               stroke-linecap="round" stroke-linejoin="round">
+                <path d="M18 1 L25 16 L18 31"></path>
+                <path d="M10 1 L17 16 L10 31"></path>
+                <path d="M2 1 L9 16 L2 31"></path>
+            </g>
+        </defs>
+    </svg>
+
+    <!-- LAPOZO FULEK: mind az 5 oldal, az AKTIV fulon `active` osztaly.
+         A sorrend: 1 Gyakorlo, 2 Statisztika, 3 Kotta feltolto, 4 Kotta kezelo,
+         5 Dobkeszlet. A cim (h1) nem kell: a ful mutatja, hol vagyunk. -->
+    <div class="tab-bar">
+        <a href="index.html" class="tab active">🥁 Gyakorló</a>
+        <a href="stats.html" class="tab">📊 Statisztika</a>
+        <a href="scoresupload.html" class="tab">📤 Kotta feltöltő</a>
+        <a href="scores.html" class="tab">🎼 Kotta kezelő</a>
+        <a href="drums.html" class="tab">🥁 Dobkészlet</a>
+    </div>
+
+    <div class="container">
+
+        <!-- 1) KÉT OSZLOP: BAL a "Dob keresése" gomb, JOBB a METRONOM-kapcsolók.
+             (A TEMPÓ lekerült a kotta fölé, a GYAKORLÁS gomb mellé — l. a
+             "GYAKORLAS-SAV" blokkot.) -->
+        <div class="form-group control-row">
+
+            <!-- BAL: eszkoz-kereses -->
+            <div class="control-practice">
+                <div class="practice-top">
+                    <div class="control-buttons">
+                        <button type="button" class="btn-action btn-fix btn-device" id="btnConnect" onclick="indexConnectMIDI()">🔌 Dob keresése</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- JOBB: METRONÓM (külön konténer). A metronom minden eleme EGY
+                 csoportban: hang, vonal, 1-4, hangerő-csúszka + érték, és a
+                 🔊 teszt gomb (a hangerő MELLETT marad, nem szakad le). -->
+            <div class="control-right">
+                <div class="control-toggles">
+                    <label class="toggle-container">
+                        <span class="toggle-label">Metronóm hang</span>
+                        <input type="checkbox" id="metronomeToggle" checked onchange="indexToggleMetronomeSound(this.checked)">
+                    </label>
+                    <label class="toggle-container">
+                        <span class="toggle-label">Metronóm-vonal</span>
+                        <input type="checkbox" id="metronomeLineToggle" checked onchange="indexToggleMetronomeLine(this.checked)">
+                    </label>
+                    <label class="switch control-beatmode">
+                        <input type="checkbox" id="beatModeToggle" checked onchange="indexSetBeatMode(this.checked)">
+                        <span class="switch-track"></span>
+                        <span class="switch-label">1 &harr; 4</span>
+                    </label>
+                    <!-- TESZT: egy utemnyi metronom (1 hangsulyos + 3 halk). -->
+                    <button type="button" class="btn-icon btn-test" id="btnTestMetronome" onclick="indexTestMetronome()">🔊</button>
+                </div>
+            </div>
+        </div>
+        <!-- ===== DINAMIKUS VEZERLO =====
+             A gyakorlas/tempo sor ALATT, az aktiv info FOLOTT.
+             HAROM onallo blokk, mindegyikben a SZOVEG felul, a hozza tartozo
+             VEZERLO kozvetlenul alatta:
+                Dinamikus BPM                 -> be-ki switch
+                Dinamikus valtas ... utan     -> loop csuszka (1-5)
+                Dinamikus BPM valtas          -> BPM valtas csuszka (1-5)
+             A blokkok asztali nezetben egymas mellett, mobilon egymas alatt
+             vannak (l. a CSS-t). -->
+        <!-- 2) AKTÍV betöltöttek (dobkészlet + kotta) &mdash; a gyakorlas-vezerlok
+             utan, KOZVETLENUL a kiemelt dinamikus sor FOLOTT. Igy az aktiv
+             informaciok tavolabb kerulnek a kottatol, a gyakorlast vezerlo
+             beallitasok (kiemelt dinamikus sor) pedig kozelebb a kottahoz. -->
+        <div class="form-group active-info">
+            <div class="active-line">
+                <label>Aktív dobkészlet:</label>
+                <span class="active-score" id="activeKitName">Nincs betöltve</span>
+            </div>
+            <div class="active-line">
+                <label>Aktív kotta:</label>
+                <span class="active-score" id="activeScoreName">Nincs betöltve</span>
+            </div>
+        </div>
+
+
+        <div class="form-group dyn-panel">
+            <!-- ISMÉTLÉS-CSOPORT: az Ismétlés kapcsoló + a hozzá tartozó
+                 2 mező (váltás N ismétlés után, váltáskor +N BPM).
+                 A csoport TAGJAI egymás MELLETT vannak. -->
+            <div class="dyn-group">
+                <!-- 1) ISMETLES (be-ki): a teljes kottat vagy a kijelolt
+                     SZAKASZT ismetli. Ez a gyakorlas alap-kapcsoloja. -->
+                <div class="dyn-cell">
+                    <div class="dyn-cell-label">Ismétlés</div>
+                    <label class="switch">
+                        <input type="checkbox" id="loopToggle" onchange="indexToggleLoop(this.checked)">
+                        <span class="switch-track"></span>
+                    </label>
+                </div>
+
+                <!-- 2) VALTAS ennyi ISMETLES utan (csuszka, 0-10) -->
+                <div class="dyn-cell">
+                    <div class="dyn-cell-label">Váltás: <span id="dynLoopText"><b>nincs</b></span></div>
+                    <div class="slider-wrap">
+                        <div class="ticks">
+                            <span></span>
+                            <span class="tick"></span>
+                            <span class="tick"></span>
+                            <span class="tick"></span>
+                            <span class="tick"></span>
+                            <span class="tick"></span>
+                            <span class="tick"></span>
+                            <span class="tick"></span>
+                            <span class="tick"></span>
+                            <span class="tick"></span>
+                            <span></span>
+                        </div>
+                        <input type="range" id="dynLoopRange" min="0" max="10" step="1" value="0"
+                               oninput="indexSetDynLoop(this.value)">
+                    </div>
+                </div>
+
+                <!-- 3) VALTASKOR: +N BPM (csuszka, 0-10) -->
+                <div class="dyn-cell">
+                    <div class="dyn-cell-label">Váltáskor: <span id="dynStepText"><b>0</b></span> BPM</div>
+                    <div class="slider-wrap">
+                        <div class="ticks">
+                            <span></span>
+                            <span class="tick"></span>
+                            <span class="tick"></span>
+                            <span class="tick"></span>
+                            <span class="tick"></span>
+                            <span class="tick"></span>
+                            <span class="tick"></span>
+                            <span class="tick"></span>
+                            <span class="tick"></span>
+                            <span class="tick"></span>
+                            <span></span>
+                        </div>
+                        <input type="range" id="dynStepRange" min="0" max="10" step="1" value="0"
+                               oninput="indexSetDynStep(this.value)">
+                    </div>
+                </div>
+            </div>
+
+            <!-- DINAMIKUS-CSOPORT: a Dinamikus váltás kapcsoló + a hozzá
+                 tartozó % mező. A csoport TAGJAI egymás MELLETT vannak. -->
+            <div class="dyn-group">
+                <!-- 4) DINAMIKUS BPM (be-ki): ha BE, akkor a valtas csak a
+                     beallitott pontossag (%) elerese utan tortenik meg. -->
+                <div class="dyn-cell">
+                    <div class="dyn-cell-label">Dinamikus váltás</div>
+                    <label class="switch">
+                        <input type="checkbox" id="dynamicToggle" onchange="indexToggleDynamic(this.checked)">
+                        <span class="switch-track"></span>
+                    </label>
+                </div>
+
+                <!-- 5) VALTAS N% PONTOSSAGNAL (csuszka, 10-100%): megadja,
+                     hogy mekkora atlag-pontossag elerese utan valtunk. Csak a
+                     DINAMIKUS bekapcsolasakor elerheto (a szazalek nelkul a
+                     valtas mindig megtortenik, amint letelt a korok szama). -->
+                <div class="dyn-cell">
+                    <div class="dyn-cell-label">Váltás <b id="dynPercentValue">50</b>% pontosságnál</div>
+                    <div class="slider-wrap">
+                        <div class="ticks">
+                            <span></span>
+                            <span class="tick"></span>
+                            <span class="tick"></span>
+                            <span class="tick"></span>
+                            <span class="tick"></span>
+                            <span class="tick"></span>
+                            <span class="tick"></span>
+                            <span class="tick"></span>
+                            <span class="tick"></span>
+                            <span></span>
+                        </div>
+                        <input type="range" id="dynPercentRange" min="10" max="100" step="10" value="50"
+                               oninput="indexSetDynPercent(this.value)">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 2b) ISMETLES-SZAKASZ: kezdet / veg / ismetles -->
+        <div class="form-group repeat-row">
+            <!-- Cim: csak egyertelmusiti, hogy ezek a kapcsolok a gyakorlasi
+                 szakaszt jelolik ki (nem vezerel semmit). -->
+            <div class="repeat-title">Gyakorlási szakasz beállítása:</div>
+            <div class="repeat-group">
+                <label class="toggle-container">
+                    <span class="toggle-label">Kezdet</span>
+                    <input type="checkbox" id="repeatStartOn" onchange="indexRepeatChanged('start')">
+                </label>
+                <label class="switch repeat-side">
+                    <input type="checkbox" id="repeatStartSide" onchange="indexRepeatChanged('start')">
+                    <span class="switch-track"></span>
+                    <span class="switch-label">Bal &harr; Jobb</span>
+                </label>
+            </div>
+
+            <div class="repeat-group">
+                <label class="toggle-container">
+                    <span class="toggle-label">Vég</span>
+                    <input type="checkbox" id="repeatEndOn" onchange="indexRepeatChanged('end')">
+                </label>
+                <label class="switch repeat-side">
+                    <input type="checkbox" id="repeatEndSide" onchange="indexRepeatChanged('end')">
+                    <span class="switch-track"></span>
+                    <span class="switch-label">Bal &harr; Jobb</span>
+                </label>
+            </div>
+
+        </div>
+
+        <!-- 2c) GYAKORLAS-SAV: KOZVETLENUL a kotta FOLOTT.
+             BAL oldalon a TEMPÓ (nyilak + BPM), JOBB oldalon a lapozó +
+             GYAKORLAS gomb. A metronom-kapcsolók FELJEBB (a felső sorba)
+             kerültek. Így a tempó és a gyakorlás-gomb a kotta közelében van. -->
+        <div class="form-group practice-bar">
+            <div class="control-bpm">
+                <!-- A TEMPÓ EGY SORBAN: bal oldalon a csökkentő nyilak
+                     (3-2-1), középen a szöveg, jobb oldalon a növelő
+                     nyilak (1-2-3). A nyilak száma = a lépés (10/5/1). -->
+                <div class="bpm-row">
+                    <!-- A nyilak EGYEDI SVG-k (a matematikai ≪ ≫ stílusában):
+                         vékony, magas chevron-nyilak. A nyilak SZAMA = a
+                         lépés (10/5/1). Minden gomb EGYFORMA széles. -->
+                    <button type="button" class="btn-small" onclick="indexAdjustBPM(-10)" title="-10 BPM"><svg viewBox="4 0 24 32" preserveAspectRatio="none" class="bpm-arrow"><use href="#arrowL3" x="-0.5"></use></svg></button>
+                    <button type="button" class="btn-small" onclick="indexAdjustBPM(-5)" title="-5 BPM"><svg viewBox="4 0 24 32" preserveAspectRatio="none" class="bpm-arrow"><use href="#arrowL2" x="3.5"></use></svg></button>
+                    <button type="button" class="btn-small" onclick="indexAdjustBPM(-1)" title="-1 BPM"><svg viewBox="4 0 24 32" preserveAspectRatio="none" class="bpm-arrow"><use href="#arrowL1" x="7.5"></use></svg></button>
+                    <span class="bpm-title">Tempó: <b id="bpmDisplay">100</b> BPM</span>
+                    <button type="button" class="btn-small" onclick="indexAdjustBPM(1)" title="+1 BPM"><svg viewBox="1 0 24 32" preserveAspectRatio="none" class="bpm-arrow"><use href="#arrowR1" x="-8.5"></use></svg></button>
+                    <button type="button" class="btn-small" onclick="indexAdjustBPM(5)" title="+5 BPM"><svg viewBox="1 0 24 32" preserveAspectRatio="none" class="bpm-arrow"><use href="#arrowR2" x="-4.5"></use></svg></button>
+                    <button type="button" class="btn-small" onclick="indexAdjustBPM(10)" title="+10 BPM"><svg viewBox="1 0 24 32" preserveAspectRatio="none" class="bpm-arrow"><use href="#arrowR3" x="-0.5"></use></svg></button>
+                </div>
+            </div>
+
+            <div class="practice-bar-right">
+                <!-- Lapozo (elozo/kovetkezo sor + utem-jelzo): a Gyakorlas
+                     gomb mellett, a kottan KIVUL. -->
+                <div class="bar-nav-container">
+                    <button type="button" class="btn-arrow" id="btnPrevRow" onclick="indexChangeRow(-1)">◀</button>
+                    <span class="bar-indicator" id="rowIndicator">-/-</span>
+                    <button type="button" class="btn-arrow" id="btnNextRow" onclick="indexChangeRow(1)">&#9654;</button>
+                </div>
+                <button type="button" class="btn-action btn-fix btn-practice" id="btnPractice" onclick="indexTogglePractice()">▶️ Gyakorlás</button>
+            </div>
+        </div>
+
+        <!-- 3) Kotta (2 sor) — a fejlec (cim + lapozo) NEM itt van: a lapozo
+             a gyakorlas-savba kerult (a Gyakorlas gomb melle), a cim pedig
+             torolve (a betoltott kotta neve fent, az "Aktiv kotta" sorban
+             latszik). Igy a kotta FOLOTT nincs felesleges ures ter. -->
+        <div id="paper">
+
+            <!-- Felso sor: amit a dobos EPP jatszik (a metronom ezt koveti) -->
+            <div class="staff-row" id="staffTop">
+                <div class="staff-system"></div>
+            </div>
+
+            <!-- Also sor: elore olvasas (mi jon) -->
+            <div class="staff-row" id="staffBottom">
+                <div class="staff-system"></div>
+            </div>
+
+            <!-- Metronom-vonal (zold koveto vonal): a felso sorban fut -->
+            <div id="cursorLine"></div>
+
+            <!-- KESZULJ / 4-3-2-1: a kotta KOZEPEN, ATLATSZOAN (a kotta
+                 lathato marad). Csak a gyakorlas inditasa elott latszik. -->
+            <div id="countOverlay"><span id="countOverlayText"></span></div>
+        </div>
+
+        <!-- 4) Log (a kotta alatt): ide kerul minden visszajelzes. Az allapot-szoveg
+             (badge: "Várom az indítást...", "PONTATLAN", ...) TOROLVE — a
+             folyamatos kiiras zavaró volt, a log adja a visszajelzest. -->
+        <div class="log" id="consoleLog">Aktív kotta és készlet betöltése...</div>
+    </div>
+
+    <script src="score-render.js?v=18"></script>
+    <script src="index.js?v=20"></script>
+</body>
+</html>

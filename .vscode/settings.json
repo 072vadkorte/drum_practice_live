@@ -1,0 +1,6 @@
+{
+    "liveServer.settings.port": 8000,
+    "liveServer.settings.host": "localhost",
+    "liveServer.settings.CustomBrowser": "firefox",
+    "liveServer.settings.NoBrowser": true
+}

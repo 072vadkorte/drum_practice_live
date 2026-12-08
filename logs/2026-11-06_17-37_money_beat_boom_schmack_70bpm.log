@@ -1,0 +1,43 @@
+=========================================
+ DOB GYAKORLÁS — ÉLŐ LEÜTÉSEK LOG
+ Dátum: 2026. 11. 06. 17:37:48  (UTC: 2026-11-06T17:37:48Z)
+ Kotta: Money_Beat_Boom_Schmack
+ BPM: 70 => 70
+=========================================
+
+[00092 ms] Hangszer: Kick | Értékelés: PONTOS | Eltérés: +7 ms
+[00134 ms] Hangszer: Hi-Hat (Cl) | Értékelés: JÓ | Eltérés: +49 ms
+[00518 ms] Hangszer: Hi-Hat (Cl) | Értékelés: PONTOS | Eltérés: +5 ms
+[00902 ms] Hangszer: Snare | Értékelés: PONTOS | Eltérés: -40 ms
+[00945 ms] Hangszer: Hi-Hat (Cl) | Értékelés: PONTOS | Eltérés: +3 ms
+[01372 ms] Hangszer: Hi-Hat (Cl) | Értékelés: PONTOS | Eltérés: +1 ms
+[01798 ms] Hangszer: Kick | Értékelés: PONTOS | Eltérés: -1 ms
+[01798 ms] Hangszer: Hi-Hat (Cl) | Értékelés: PONTOS | Eltérés: -1 ms
+[02182 ms] Hangszer: Hi-Hat (Cl) | Értékelés: JÓ | Eltérés: -46 ms
+[02652 ms] Hangszer: Snare | Értékelés: PONTOS | Eltérés: -5 ms
+[02652 ms] Hangszer: Hi-Hat (Cl) | Értékelés: PONTOS | Eltérés: -5 ms
+[03078 ms] Hangszer: Hi-Hat (Cl) | Értékelés: PONTOS | Eltérés: -7 ms
+[03718 ms] Hangszer: Hi-Hat (Cl) | Értékelés: KIHAGYOTT | Eltérés: -
+[03718 ms] Hangszer: Kick | Értékelés: KIHAGYOTT | Eltérés: -
+[03932 ms] Hangszer: Hi-Hat (Cl) | Értékelés: PONTOS | Eltérés: -11 ms
+[04401 ms] Hangszer: Hi-Hat (Cl) | Értékelés: PONTOS | Eltérés: +30 ms
+[04401 ms] Hangszer: Snare | Értékelés: PONTOS | Eltérés: +30 ms
+[04785 ms] Hangszer: Hi-Hat (Cl) | Értékelés: PONTOS | Eltérés: -14 ms
+[05212 ms] Hangszer: Kick | Értékelés: PONTOS | Eltérés: -16 ms
+[05254 ms] Hangszer: Hi-Hat (Cl) | Értékelés: PONTOS | Eltérés: +26 ms
+[05681 ms] Hangszer: Hi-Hat (Cl) | Értékelés: PONTOS | Eltérés: +25 ms
+[06108 ms] Hangszer: Hi-Hat (Cl) | Értékelés: PONTOS | Eltérés: +23 ms
+[06150 ms] Hangszer: Snare | Értékelés: JÓ | Eltérés: +65 ms
+[06534 ms] Hangszer: Hi-Hat (Cl) | Értékelés: PONTOS | Eltérés: +21 ms
+
+--- NEM ELVÁRT ÜTÉSEK (nem számítanak a statisztikába) ---
+[03462 ms] Hangszer: Kick | Értékelés: NEM ELVÁRT | Eltérés: -
+[03505 ms] Hangszer: Hi-Hat (Cl) | Értékelés: NEM ELVÁRT | Eltérés: -
+
+-----------------------------------------
+ Elvárt: 24 ütés | Leütött: 22 | Kihagyott: 2
+ Pontosság: 100% | Össz. pontosság: 92%
+ Átlag eltérés: 6.3 ms | Legnagyobb: 65 ms
+ 🟢 Pontos: 19 | 🟡 Jó: 3 | 🔴 Pontatlan: 0 | ⚪ Kihagyott: 2
+ 🚫 Nem elvárt ütés (nem számít): 2
+=========================================

@@ -1,0 +1,131 @@
+{
+    "kitName": "default",
+    "instruments": [
+        {
+            "name": "Szünet",
+            "shortName": "SZN",
+            "primaryNote": null,
+            "altNote": null,
+            "head": "rest",
+            "step": "B",
+            "octave": 4
+        },
+        {
+            "name": "Kick",
+            "shortName": "",
+            "primaryNote": 36,
+            "altNote": null,
+            "head": "solid",
+            "step": "F",
+            "octave": 4
+        },
+        {
+            "name": "Snare",
+            "shortName": "",
+            "primaryNote": 38,
+            "altNote": null,
+            "head": "solid",
+            "step": "C",
+            "octave": 5
+        },
+        {
+            "name": "Rimshot",
+            "shortName": "",
+            "primaryNote": 40,
+            "altNote": null,
+            "head": "x",
+            "step": "C",
+            "octave": 5
+        },
+        {
+            "name": "Tom 1",
+            "shortName": "",
+            "primaryNote": 48,
+            "altNote": null,
+            "head": "solid",
+            "step": "E",
+            "octave": 5
+        },
+        {
+            "name": "Tom 2",
+            "shortName": "",
+            "primaryNote": 45,
+            "altNote": null,
+            "head": "solid",
+            "step": "D",
+            "octave": 5
+        },
+        {
+            "name": "Tom 3",
+            "shortName": "",
+            "primaryNote": 43,
+            "altNote": null,
+            "head": "solid",
+            "step": "A",
+            "octave": 4
+        },
+        {
+            "name": "Hi-Hat (Cl)",
+            "shortName": "",
+            "primaryNote": 42,
+            "altNote": null,
+            "head": "x",
+            "step": "G",
+            "octave": 5
+        },
+        {
+            "name": "Hi-Hat (Op)",
+            "shortName": "",
+            "primaryNote": 46,
+            "altNote": null,
+            "head": "circle-x",
+            "step": "G",
+            "octave": 5
+        },
+        {
+            "name": "Hi-Hat Pedal",
+            "shortName": "",
+            "primaryNote": 44,
+            "altNote": null,
+            "head": "x",
+            "step": "D",
+            "octave": 4
+        },
+        {
+            "name": "Crash 1",
+            "shortName": "",
+            "primaryNote": 49,
+            "altNote": null,
+            "head": "x",
+            "step": "B",
+            "octave": 5
+        },
+        {
+            "name": "Crash 2",
+            "shortName": "",
+            "primaryNote": 57,
+            "altNote": null,
+            "head": "x",
+            "step": "B",
+            "octave": 5
+        },
+        {
+            "name": "Ride",
+            "shortName": "",
+            "primaryNote": 51,
+            "altNote": null,
+            "head": "triangle",
+            "step": "A",
+            "octave": 5
+        },
+        {
+            "name": "Bell",
+            "shortName": "",
+            "primaryNote": 41,
+            "altNote": null,
+            "head": "triangle",
+            "step": "A",
+            "octave": 5
+        }
+    ]
+}

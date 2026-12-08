@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kotta kezelő</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎼</text></svg>">
+    <link rel="stylesheet" href="css/style.css?v=33">
+</head>
+<body>
+
+    <!-- LAPOZO FULEK: mind az 5 oldal, az AKTIV fulon `active` osztaly. -->
+    <div class="tab-bar">
+        <a href="index.html" class="tab">🥁 Gyakorló</a>
+        <a href="stats.html" class="tab">📊 Statisztika</a>
+        <a href="scoresupload.html" class="tab">📤 Kotta feltöltő</a>
+        <a href="scores.html" class="tab active">🎼 Kotta kezelő</a>
+        <a href="drums.html" class="tab">🥁 Dobkészlet</a>
+    </div>
+
+    <div class="container">
+
+        <!-- ===== FAJL-SAV ===== -->
+
+        <!-- 2) AKTÍV betöltöttek (dobkészlet + kotta) — KÜLÖN sorban, egymás mellett -->
+        <div class="form-group active-info">
+            <div class="active-line">
+                <label>Aktív dobkészlet:</label>
+                <span class="active-score" id="activeKitName">Nincs betöltve</span>
+            </div>
+            <div class="active-line">
+                <label>Aktív kotta:</label>
+                <span class="active-score" id="activeScoreName">Nincs betöltve</span>
+            </div>
+        </div>
+
+        <div class="form-group select-row">
+            <div class="field-grow">
+                <label>Kották:</label>
+                <select id="scoreSelect"></select>
+            </div>
+            <button class="btn-action btn-fix btn-nav-index" onclick="scoresSetActive()">🎼 Gyakorlóba</button>
+            <button class="btn-action btn-fix" onclick="scoresLoad()">📝 Szerkesztés</button>
+            <button class="btn-action btn-fix btn-danger" onclick="scoresDelete()">🗑️ Kotta törlése</button>
+        </div>
+
+        <!-- ===== UTEM-FEJLEC (csak lapozo + hozzaad/torol) ===== -->
+        <h3>Ütem</h3>
+        <div class="form-group editor-header">
+            <div class="editor-group">
+                <button class="btn-arrow" id="btnPrevMeasure" onclick="scoresStepMeasure(-1)" title="Előző ütem">◀</button>
+                <span class="bar-indicator" id="measureIndicator">-/0</span>
+                <button class="btn-arrow" id="btnNextMeasure" onclick="scoresStepMeasure(1)" title="Következő ütem">▶</button>
+                <button class="btn-action btn-fix" onclick="scoresAddMeasure()">➕ Ütem hozzáadása</button>
+                <button class="btn-action btn-fix btn-warn" onclick="scoresRemoveMeasure()">➖ Ütem törlése</button>
+            </div>
+        </div>
+
+        <!-- ===== ZENEI FEJLEC (utemmutato + hossz + a szerkesztobeni kotta) =====
+             FONTOS: a "Kotta a szerkesztőben" NEM az aktiv kotta! Az aktiv
+             kotta a Gyakorloba kerul (fent). Ez csak azt mutatja, mi van
+             eppen a szerkesztoben betoltve. -->
+        <div class="editor-header">
+            <div class="editor-group">
+                <label style="margin-bottom:0;">Ütemmutató:</label>
+                <select id="timeSigSelect" onchange="scoresSetTime(this.value)" style="width:auto;">
+                    <option value="4/4">4/4</option>
+                    <option value="3/4">3/4</option>
+                    <option value="2/4">2/4</option>
+                    <option value="6/8">6/8</option>
+                    <option value="5/4">5/4</option>
+                </select>
+                <label style="margin-bottom:0; margin-left:0.8rem;">Hossz:</label>
+                <select id="durSelect" onchange="scoresSetDur(this.value)" style="width:auto;">
+                    <option value="24">♩ Negyed</option>
+                    <option value="12">♪ Nyolcad</option>
+                    <option value="8t">♪³ Triola</option>
+                    <option value="6">♬ Tizenhatod</option>
+                </select>
+                <!-- A SZERKESZTOBEN levo kotta: KULON kiemelve (zold keret),
+                     hogy ne lehessen osszekeverni az AKTIV kottaval. -->
+                <span class="editor-state">
+                    <label style="margin-bottom:0; margin-left:0.8rem;">Kotta a szerkesztőben:</label>
+                    <span class="active-score" id="editorScoreName">Nincs betöltve</span>
+                </span>
+            </div>
+        </div>
+
+        <!-- ===== VASZON =====
+             A tabindex="-1": a kepre fokuszalhatunk (a lap NE ugorjon a
+             tetejere ujrarajzolaskor), de a Tab-menetbe NEM kerul bele. -->
+        <div id="paper" tabindex="-1">
+            <div class="staff-system" id="staffSystem">
+                <!-- A sajat rajzolo tolti fel SVG-vel -->
+            </div>
+        </div>
+
+        <!-- ===== PALETTA ===== -->
+        <h3>Hangszer</h3>
+        <div class="palette" id="palette">
+            <!-- JS tolti fel a dobkeszlet hangszereivel -->
+        </div>
+        <!-- A SZUNET es az AKCENTUS kulon sorban, a hangszerek ALATT -->
+        <div class="palette palette-extra" id="paletteExtra"></div>
+
+        <!-- MOD: + / - (a ref szerint) + jobbra az UNDO -->
+        <div class="mode-row">
+            <label><input type="radio" name="mode" id="modePlus" value="plus" checked>
+                <span class="plus">＋ hozzáad</span></label>
+            <label><input type="radio" name="mode" id="modeMinus" value="minus">
+                <span class="minus">－ töröl</span></label>
+            <button class="btn-action btn-fix btn-undo" onclick="scoresUndo()" title="Visszavonás">↶</button>
+        </div>
+
+        <!-- ===== MENTES-SAV ===== -->
+        <div class="actions-bar">
+            <div>
+                <button class="btn-action btn-fix" onclick="scoresSaveToVps()">📂 Mentés VPS</button>
+                <button class="btn-action btn-fix btn-info" onclick="scoresSaveToPc()">💾 Mentés eszközre</button>
+            </div>
+            <button class="btn-action btn-fix btn-reset" onclick="scoresReset()">♻️ Reset</button>
+        </div>
+
+        <div class="log" id="consoleLog">Kotta-lista betöltése...</div>
+    </div>
+
+    <!-- Parbeszed (mentes nev / torles / figyelmeztetes) -->
+    <div class="dialog-overlay" id="scoresDialog">
+        <div class="dialog-box">
+            <div class="dialog-title" id="dialogTitle">Mentés</div>
+            <div class="dialog-text" id="dialogText"></div>
+            <input type="text" class="dialog-input" id="dialogInput" style="display:none;" placeholder="pl. my_score.xml">
+            <div class="dialog-buttons">
+                <button class="dialog-btn dialog-btn-yes" id="dialogYesBtn">Igen</button>
+                <button class="dialog-btn dialog-btn-no" id="dialogNoBtn">Nem</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="score-render.js?v=18"></script>
+    <script src="scores.js?v=49"></script>
+</body>
+</html>

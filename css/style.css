@@ -1,0 +1,1828 @@
+/* style.css
+   EGYSZERI stiluslap MINDEN oldalhoz (Gyakorlo, Statisztika, Kotta feltolto,
+   Kotta kezelo, Dobkeszlet). A gombok + a kozos reszek + az oldal-specifikus
+   szabalyok egy helyen. A HTML-ek csak ezt toltik be.
+
+   SORREND: buttons -> drums -> scoresupload -> scores -> stats -> index.
+   A VEGEN az `index` (gyakorlo) all, mert az tartalmazza a KOZOS reszket
+   (body, .container, h1, h3, label, .log, .form-group) — igy minden oldalon
+   azok a szabalyok ervenyesek, a tobbi oldal csak a SAJAT egyedi reszet adja.
+*/
+
+/* ============ ALAP (buttons) ============ */
+
+/* style.css
+   EGYSZERI stiluslap MINDEN oldalhoz (Gyakorlo, Statisztika, Kotta feltolto,
+   Kotta kezelo, Dobkeszlet). A gombok + a kozos reszek + az oldal-specifikus
+   szabalyok egy helyen. A HTML-ek csak ezt toltik be.
+*/
+
+/* buttons.css
+   KOZOS gomb-stilus MINDEN oldalhoz (scores, drums, kesobb index/stats).
+   Ez a gomb-kinézet EGYETLEN helye: a meret, a szinek es a szinvaltozatok
+   itt vannak rogzitve, a tobbi CSS (scores.css, drums.css) csak az oldal
+   sajat, gomboktol fuggetlen reszeit tartalmazza.
+
+   Alapszabaly: minden EGYFORMA gomb (.btn-action.btn-fix) ugyanolyan
+   SZELES es ugyanolyan MAGAS, a leghosszabb szoveghez merve. A meret NEM
+   fix px, hanem a kijelzohoz ARANYOSAN valtozik (clamp), hogy PC-n es
+   tableten/telefonon is jo legyen. A betumeret is egyutt valtozik.
+   Kivetelek: lapozo (.btn-arrow + .bar-indicator), a parbeszed-gombok
+   (.dialog-btn) es a mini sor-gombok (.row-btn). */
+
+/* Arányos alap-betumeret: a nezetablak szelesseget ES magassagat is nezi,
+   ezert szeles monitoron sem lesz oriasi. A clamp korlatot ad (telefon..PC). */
+html { font-size: clamp(12px, 0.42vw + 0.62vh, 17px); }
+
+/* A kozos gomb-meretek EGY helyen (a select-ek is ezt hasznaljak).
+   --btn-fix-w: a leghosszabb gomb-szoveghez merve ("🗑️ Készlet törlése"),
+   igy a rovidebb szovegek is biztonsaggal elfernek. */
+:root {
+    --btn-fix-w: 13.5rem;
+    --btn-fix-h: 2.6rem;
+}
+
+.btn-action {
+    background: #007bff;
+    color: #fff;
+    border: none;
+    padding: 0 14px;
+    height: 38px;
+    line-height: 38px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: bold;
+    margin: 5px 2px;
+    text-decoration: none;
+    display: inline-block;
+    font-size: 14px;
+    box-sizing: border-box;
+    white-space: nowrap;
+    vertical-align: middle;
+    text-align: center;
+}
+
+/* EGYFORMA MERET: a leghosszabb szoveghez igazitott szelesseg + magassag,
+   minden atmeretezheto ertek rem-ben (a html font-size-ahoz aranyosan).
+   Az ures hely a rovidebb szovegeknel szandekos (egységes megjelenes). */
+.btn-action.btn-fix {
+    width: var(--btn-fix-w, 12rem);
+    height: var(--btn-fix-h, 2.6rem);
+    line-height: var(--btn-fix-h, 2.6rem);
+    padding: 0;
+    font-size: calc(var(--btn-fix-h, 2.6rem) * 0.42);
+}
+
+.btn-action:hover { background: #0056b3; }
+
+/* A top-bar linkjei (<a class="btn-action">) ugyanazt a magassagot hasznaljak. */
+a.btn-action { line-height: 38px; }
+a.btn-action.btn-fix { line-height: var(--btn-fix-h, 2.6rem); }
+
+/* --- Szinvaltozatok (nem inline style-ban, hogy konzisztens legyen) --- */
+
+/* --- LAPOZO FULEK (minden oldal tetejen) ------------------------------
+   Nem "navi gombok", hanem klasszikus FULEK: a nem aktiv fulek halvany
+   hatteret es zold szoveguk van (kicsit halvanyabban), az AKTIV ful
+   hattere a szokasos zold, a szovege pedig fekete. Igy elsore latszik,
+   hol vagyunk. Az emoji minden fulel megmarad. */
+.tab-bar {
+    display: flex;
+    flex-direction: row;
+    align-items: flex-end;          /* a fulek ALJA egy vonalban */
+    justify-content: center;
+    gap: calc(var(--hmx, 11.25px) * 0.25);
+    flex-wrap: wrap;
+    max-width: 1200px;
+    margin: 0 auto calc(var(--hmx, 11.25px) * 1.35) auto;
+    padding: 0 calc(var(--hmx, 11.25px) * 0.35);
+    border-bottom: 2px solid #2f5f2f;   /* a ful-sor alja (a "mappa" pereme) */
+}
+.tab {
+    /* Klasszikus ful: a FELSO ket sarok lekerekitve, alul egyenes. */
+    display: inline-flex;
+    align-items: center;
+    gap: calc(var(--hmx, 11.25px) * 0.5);
+    height: var(--btn-fix-h, 2.6rem);
+    padding: 0 calc(var(--hmx, 11.25px) * 1.2);
+    /* Nem aktiv: vilagosabb hatter a body-nal, zold keret. */
+    background: #333;
+    border: 1px solid #555;
+    border-bottom: none;
+    border-radius: 8px 8px 0 0;
+    color: #2fcf2f;                 /* zold szoveg (a halvany es az elenk kozott) */
+    font-weight: bold;
+    font-size: 14px;
+    text-decoration: none;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background 0.12s, color 0.12s;
+}
+.tab:hover {
+    background: #3d3d3d;
+    color: #4ae04a;
+}
+/* AZ AKTIV FUL: zold hatter, FEKETE szoveg. */
+.tab.active {
+    background: #00ff00;
+    border-color: #00c000;
+    color: #000;
+    cursor: default;
+}
+.tab.active:hover {
+    background: #00ff00;            /* az aktiv fulon nincs hover-valtas */
+    color: #000;
+}
+
+/* Muvelet-szinek */
+.btn-action.btn-add { background: #00aa00; }
+.btn-action.btn-add:hover { background: #008800; }
+.btn-action.btn-undo { background: #6c757d; }
+.btn-action.btn-undo:hover { background: #5a6268; }
+.btn-action.btn-reset { background: #ff8800; color: #fff; }
+.btn-action.btn-reset:hover { background: #e07a00; }
+.btn-action.btn-close { background: #6f42c1; color: #fff; }
+.btn-action.btn-close:hover { background: #59359a; }
+.btn-action.btn-danger { background: #dc3545; color: #fff; }
+.btn-action.btn-danger:hover { background: #a71d2a; }
+.btn-action.btn-warn { background: #ffcc00; color: #000; }
+.btn-action.btn-warn:hover { background: #d9ad00; }
+.btn-action.btn-info { background: #17a2b8; color: #fff; }
+.btn-action.btn-info:hover { background: #117a8b; }
+
+/* Gyakorlo oldal gombjai. */
+.btn-action.btn-device { background: #ff8800; color: #fff; }      /* narancs: dob kereses */
+.btn-action.btn-device:hover { background: #e07a00; }
+.btn-action.btn-practice { background: #00aa00; color: #fff; }    /* zold: gyakorlas */
+.btn-action.btn-practice:hover { background: #008800; }
+.btn-action.btn-metronome { background: #e91e63; color: #fff; }   /* magenta: metronom */
+.btn-action.btn-metronome:hover { background: #c2185b; }
+.btn-action.btn-test { background: #6f42c1; color: #fff; }        /* lila: metronom teszt */
+.btn-action.btn-test:hover { background: #59359a; }
+
+/* Emoji-ikon gomb: a gomb csak akkora, mint az emoji (nem a nagy
+   "action" gomb merete). A hangszoró-teszt gomb hasznalja. */
+.btn-icon {
+    background: none;
+    border: none;
+    padding: 0;
+    margin: 0;
+    cursor: pointer;
+    font-size: 1.6rem;
+    line-height: 1;
+    /* Finom lila korvonal, hogy latszodjon: kattinthato. */
+    color: #6f42c1;
+    filter: none;
+}
+.btn-icon:hover { transform: scale(1.12); }
+.btn-icon:active { transform: scale(0.96); }
+
+/* --- Lapozo (elozo/kovetkezo nyilak + a jelzo) -------------------------
+   A lapozo a kozos gomb-csalad tagja, ezert itt (es csak itt) van a kinézete:
+   igy minden jelenlegi es kesobbi lapozo (index, stats) automatikusan
+   ugyanilyen lesz. A nyilak EGYFORMA, NEGYZETES korbok (30x30 px). */
+.btn-arrow {
+    background: #007bff;
+    color: #fff;
+    border: none;
+    width: 30px;
+    height: 30px;
+    padding: 0;
+    border-radius: 50%;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 14px;
+    line-height: 1;
+    box-sizing: border-box;
+    vertical-align: middle;
+}
+.btn-arrow:hover { background: #0056b3; }
+.btn-arrow:disabled { background: #ccc; cursor: not-allowed; }
+
+/* A lapozo jelzoje (pl. "-/-" vagy "2./4"): a nyilakkal egy magassagu. */
+.bar-indicator {
+    font-size: 15px;
+    font-weight: bold;
+    color: #007bff;
+    background: #e9ecef;
+    padding: 0 12px;
+    height: 30px;
+    line-height: 30px;
+    border-radius: 20px;
+    min-width: 70px;
+    text-align: center;
+    box-sizing: border-box;
+    display: inline-block;
+    vertical-align: middle;
+}
+
+/* --- Parbeszed (dialog) -------------------------------------------------
+   Kozos minden oldalhoz (drums, scores): igy egy helyen van a kinézet.
+
+   MOBIL-GORGETES (a hiba javitasa): a `.dialog-box` MAGA gorgetheto, es
+   `max-height: 90vh`, kulonben a tartalom kilog a kepernyorol, es a
+   hatter (`body`) gorog helyette — igy a Bezaro gomb elerhetetlenne valt.
+   Az `align-items: flex-start` + `overflow-y: auto` az overlay-en pedig
+   azt jelenti, hogy ha a box megis magasabb, maga az overlay gorog
+   (a box teteje nem csuszik ki a kepbol) — ez a helyes mobil-viselkedes. */
+.dialog-overlay {
+    display: none; position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(0,0,0,0.6);
+    z-index: 1000; align-items: flex-start; justify-content: center;
+    overflow-y: auto;                 /* az overlay is gorgetheto */
+    padding: 2vh 0;                   /* ne tapadjon a kepernyo szelere */
+    box-sizing: border-box;
+}
+.dialog-overlay.open { display: flex; }
+.dialog-box {
+    background: #2a2a2a; border: 1px solid #444; border-radius: 8px;
+    padding: 20px; width: 420px; max-width: 90%; text-align: left;
+    max-height: 96vh;                 /* ne logjon ki a kepernyorol */
+    overflow-y: auto;                 /* a tartalom gorgetheto */
+    box-sizing: border-box;
+    /* FONTOS: `0 auto` (nem `auto`!) — a fuggoleges `auto` felulirna az
+       overlay `align-items: flex-start`-jet, es a box teteje kicsusznak. */
+    margin: 0 auto;
+    flex: 0 0 auto;                   /* ne nyuljon meg a flex-ben */
+}
+/* Amikor a modal nyitva van, a HATTER ne gorogjon (mobilon ez volt a hiba:
+   a hattert lehetett csak gorgetni, a modalt nem). Az iOS Safarinal az
+   `overflow: hidden` a body-n nem mindig eleg, ezert JS-bol a scroll-poziciot
+   is elmentjuk es visszaallitjuk (lasd stats.js openModalLock/closeDialog).
+   FONTOS: a `html`-re is kell, mert a bongeszok egy resze a `html`-t gorgeti. */
+html.modal-open, body.modal-open {
+    overflow: hidden;
+}
+.dialog-title { color: #00ff00; font-weight: bold; font-size: 16px; margin-bottom: 12px; }
+.dialog-text { color: #fff; font-size: 14px; margin-bottom: 12px; }
+.dialog-input {
+    background: #333; color: #fff; border: 1px solid #555; padding: 8px 12px;
+    border-radius: 5px; font-size: 14px; width: 100%; box-sizing: border-box; margin-bottom: 15px;
+}
+.dialog-input:focus { outline: none; border-color: #007acc; }
+/* A gomb-sor a dialog aljan MARAD (sticky), hogy hosszu tartalomnal se kelljen
+   a lista aljara gorgetni a Bezaro gombhoz. */
+.dialog-buttons {
+    display: flex; gap: 10px; justify-content: flex-end;
+    position: sticky; bottom: -20px;     /* a padding-ot kompenzaljuk */
+    background: #2a2a2a;                 /* takarja a alatta elhalado tartalmat */
+    padding: 10px 0 0;
+    margin-top: 10px;
+    border-top: 1px solid #444;
+}
+
+/* A log-nézet (a Statisztika oldal „Log" modaljában): monospace, sötét
+   háttér, zöld szöveg — mint a gyakorló oldal log-boxa. */
+.log-view {
+    background: #121212;
+    color: #00ff66;
+    font-family: monospace;
+    padding: 12px;
+    border-radius: 5px;
+    border: 1px solid #333;
+    font-size: 0.85rem;
+    white-space: pre-wrap;
+    word-wrap: break-word;
+    line-height: 1.55;
+    max-height: 60vh;
+    overflow-y: auto;
+    margin: 0 0 12px;
+}
+
+/* NYOMTATAS: csak a log-doboz latszodjon (a tobbi ne). */
+@media print {
+    body * { visibility: hidden; }
+    #logDialog, #logDialog * { visibility: visible; }
+    #logDialog {
+        position: absolute; top: 0; left: 0; right: auto; bottom: auto;
+        background: #fff; color: #000;
+        overflow: visible; max-height: none; padding: 0;
+    }
+    #logDialog .dialog-box {
+        max-height: none; overflow: visible; border: none; background: #fff;
+        width: 100%; box-shadow: none;
+    }
+    #logDialog .dialog-title { color: #000; }
+    #logDialog .dialog-buttons { display: none; }   /* a gombok ne nyomuljanak */
+    .log-view {
+        background: #fff; color: #000; border: none;
+        max-height: none; overflow: visible;
+        white-space: pre-wrap; font-size: 10pt;
+    }
+}
+
+/* --- Muvelet-sav (a gombok sora az oldal aljan) --- */
+.actions-bar { margin-top: 20px; display: flex; justify-content: space-between; align-items: center; }
+
+/* --- Párbeszéd-gombok (dialog) ---
+   KIVETEL: nem egyforma meretuek (a szuk dobozhoz igazodnak),
+   de a betumeret itt is aranyosan valtozik. */
+.dialog-btn {
+    padding: 0.5rem 1.1rem;
+    border: none;
+    border-radius: 5px;
+    font-weight: bold;
+    cursor: pointer;
+    font-size: 0.95rem;
+}
+.dialog-btn-yes { background: #ffcc00; color: #000; }
+.dialog-btn-no { background: #555; color: #fff; }
+.dialog-btn-cancel { background: #333; color: #fff; border: 1px solid #555; }
+
+/* Letiltott akciogombok: halvany, hogy latszodjon, nem kattintható. */
+.btn-action:disabled { background: #555; color: #999; cursor: not-allowed; }
+.btn-action:disabled:hover { background: #555; }
+
+
+
+/* ============ DOBKESZLET (drums) ============ */
+
+
+/* Form elemek */
+.form-group { margin-bottom: 15px; }
+label { display: block; margin-bottom: 5px; font-weight: bold; font-size: 1.15rem; color: #00ff00; }
+input[type="text"], input[type="number"], select {
+    background: #333;
+    color: #fff;
+    border: 1px solid #555;
+    padding: 0 12px;
+    height: var(--btn-fix-h, 2.6rem);
+    border-radius: 5px;
+    font-size: 14px;
+    width: 100%;
+    box-sizing: border-box;
+}
+input[type="text"]:focus, input[type="number"]:focus, select:focus {
+    outline: none;
+    border-color: #007acc;
+}
+/* A legordulo-sor: a legordulo RUGALMASAN not (a scores.css-szel AZONOS). */
+.select-row {
+    display: flex;
+    gap: calc(var(--hmx, 11.25px) * 0.9);
+    align-items: flex-end;
+    flex-wrap: wrap;
+}
+.field-grow { flex: 1 1 12rem; min-width: 0; }
+.field-grow input[type="text"], .field-grow select { width: 100%; }
+
+/* Tablazat: csak a Dobjkeszlet tablazata fix elrendezesu (a col-* oszlopok
+   miatt); a Statisztika tablazata a tartalomhoz igazodik. */
+#instrumentTable { width: 100%; border-collapse: collapse; margin-top: 15px; table-layout: fixed; }
+#instrumentTable th, #instrumentTable td { border: 1px solid #444; padding: 8px; text-align: center; font-size: 13px; vertical-align: middle; }
+#instrumentTable th { background: #333; color: #00ff00; }
+
+
+
+/* Az elso oszlop (a + / - gomb) a tartalomhoz zsugorodik: annyi, hogy
+   a gomb elferjen (egy kicsit bosegesen). A 1% + nowrap a "zsugorodj a
+   tartalomhoz" trükk. */
+.col-action { width: 1%; white-space: nowrap; padding: 4px 10px; }
+
+/* A tobbi oszlop egyenloen osztja a maradek helyet. */
+.col-data { width: auto; }
+
+/* A FEJFORMA-oszlop: a legordulonek elegendo hely (fix, hogy ne nyuljon). */
+.col-head { width: 11rem; }
+
+/* Az ELŐNÉZET-oszlop: a mini kotta (fix, hogy kiszamithato legyen). */
+.col-preview { width: calc(var(--hmx, 11.25px) * 8.5); }
+
+/* A POZÍCIÓ-oszlop: a ▼ szam ▲ vezérlő (keskeny, fix). */
+.col-hely { width: 8.5rem; }
+
+/* Az ELŐNÉZET-cella: FEHÉR, hogy a fekete vonalak/fejek látszódjanak.
+   (A .preview-box fehér háttere + a cella fehér háttere együtt adja.) */
+td.preview-cell {
+    background: #fff;
+    padding: 3px;
+}
+td.preview-empty {
+    color: #888;
+    font-size: 12px;
+}
+
+/* A pozíció-vezérlő: ▼ gomb + szam + ▲ gomb, egy sorban. */
+.hely-box {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+}
+.hely-btn {
+    background: #444;
+    color: #fff;
+    border: none;
+    border-radius: 3px;
+    width: 22px;
+    height: 22px;
+    padding: 0;
+    font-size: 11px;
+    line-height: 22px;
+    font-weight: bold;
+    cursor: pointer;
+}
+.hely-btn:hover { background: #555; }
+.hely-btn:disabled { background: #2e2e2e; color: #666; cursor: not-allowed; }
+.hely-val {
+    display: inline-block;
+    min-width: 2.2rem;
+    text-align: center;
+    color: #00ff00;
+    font-weight: bold;
+    font-family: monospace;
+    font-size: 13px;
+}
+tr.planned-row .hely-btn { background: #3a3a3a; color: #666; cursor: not-allowed; }
+tr.planned-row .hely-val { color: #888; }
+
+/* A kotta-előnézet (mini vonalrendszer) a táblázat sorában.
+   FEHÉR HÁTTÉR: a vonalak és a fejek feketék, sötét alapon nem látszanak. */
+.preview-box {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 3px 4px;
+    background: #fff;
+    border-radius: 3px;
+    overflow: hidden;
+}
+.preview-box svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-width: calc(var(--hmx, 11.25px) * 8);
+}
+/* Ha NINCS magassag megadva: piros keret + figyelmeztetes. */
+.preview-box.missing {
+    outline: 1px solid #cc0000;
+    outline-offset: 1px;
+    border-radius: 3px;
+}
+
+/* A fejforma legordulo. */
+.head-select {
+    background: #333;
+    color: #fff;
+    border: 1px solid #555;
+    border-radius: 5px;
+    height: var(--btn-fix-h, 2.6rem);
+    padding: 0 calc(var(--hmx, 11.25px) * 0.45);
+    font-size: 13px;
+    width: 100%;
+    box-sizing: border-box;
+}
+.head-select:focus { outline: none; border-color: #007acc; }
+tr.planned-row .head-select { background: #444; color: #888; border-color: #555; }
+
+/* Sor gombok (+ / -) */
+.row-btn {
+    width: 18px; height: 18px; padding: 0; border: none; border-radius: 3px;
+    font-weight: bold; cursor: pointer; line-height: 18px; font-size: 12px;
+}
+.row-btn-remove { background: #cc0000; color: #fff; }
+.row-btn-add { background: #00aa00; color: #fff; }
+
+/* Tervezett (inaktiv) sor: a mezok letiltva, halvanyabb kinézet. */
+tr.planned-row td { background: #2f2f2f; }
+tr.planned-row input, tr.planned-row select {
+    background: #444; color: #888; border-color: #555;
+}
+
+/* (A .fp-spinner pozíció-mező ÉS a .preview-* előnézet stílusai TÖRÖLVE:
+   a fejforma és a kotta-előnézet nem a készlet-oldal dolga — az adat a
+   KOTTÁBÓL jön. A táblázat csak az alapadatokat (név, MIDI-k) kezeli.) */
+
+/* A parbeszed (.dialog-*) es a muvelet-sav (.actions-bar) kinézete
+   a KOZOS css/buttons.css-ben van (itt nem duplikaljuk). */
+
+/* Log */
+.log {
+    background: #000; color: #00ff00; padding: 12px; font-family: monospace;
+    height: auto; min-height: 100px; max-height: 40vh;
+    overflow-y: auto; border-radius: 5px; margin-top: 20px; border: 1px solid #333;
+}
+
+
+
+/* Dobkeszlet: mobil.
+   ===================================================================== */
+@media (max-width: 820px) {
+    body { padding: 10px; }
+    .container { padding: 12px; }
+    h1 { font-size: 1.4rem; }
+    /* A tabla kisebb (a hangszer-sorok elferjenek). */
+    .log { height: auto; min-height: 110px; max-height: 40vh; }
+}
+
+/* ============ KOTTA FELTOLTO (scoresupload) ============ */
+
+
+/* ===== IMPORT-RESZ ===== */
+
+.imp-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-start; margin: 10px 0; }
+
+.imp-file {
+    background: #007bff; color: #fff; font-weight: bold;
+    padding: 8px 14px; border-radius: 5px; cursor: pointer;
+    display: inline-flex; align-items: center; gap: 8px;
+}
+.imp-file input { display: none; }
+
+.imp-drop {
+    border: 2px dashed #666; border-radius: 5px; padding: 8px 14px;
+    color: #bbb; font-size: 0.9rem;
+}
+.imp-drop.over { border-color: #0f0; color: #0f0; background: #1a2a1a; }
+
+.imp-paste {
+    flex: 1 1 480px; min-height: 90px; background: #1a1a1a; color: #ddd;
+    border: 1px solid #555; border-radius: 5px; padding: 8px;
+    font-family: monospace; font-size: 0.8rem; resize: vertical;
+}
+
+.imp-btn {
+    background: #007bff; color: #fff; border: none; border-radius: 5px;
+    padding: 8px 14px; font-weight: bold; cursor: pointer;
+}
+.imp-btn:hover { background: #0056b3; }
+
+.imp-result {
+    background: #222; border: 1px solid #444; border-radius: 5px;
+    padding: 10px; margin: 10px 0; font-size: 0.9rem; line-height: 1.5;
+}
+.imp-result .ok { color: #0f0; font-weight: bold; }
+.imp-result .err { color: #f55; font-weight: bold; }
+.imp-result .warn { color: #fc0; }
+.imp-result table { border-collapse: collapse; margin-top: 6px; }
+.imp-result td { padding: 2px 10px 2px 0; vertical-align: top; }
+
+.imp-nav { display: flex; gap: 10px; align-items: center; margin: 10px 0; }
+.imp-arrow {
+    background: #007bff; color: #fff; border: none; width: 32px; height: 32px;
+    border-radius: 50%; cursor: pointer; font-weight: bold;
+}
+.imp-arrow:disabled { background: #555; cursor: not-allowed; }
+.imp-indicator {
+    background: #eee; color: #007bff; font-weight: bold;
+    padding: 4px 14px; border-radius: 16px; min-width: 90px; text-align: center;
+}
+
+/* A "canvas" (a kotta terulete) - feher hatter (mint a ref-ben).
+   A kotta a TELJES szelesseget kitolti (nem zsugorodik ossze). */
+.canvas {
+    background: #fff;
+    border-radius: 6px;
+    padding: calc(var(--hmx, 11.25px) * 0.7);
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    min-height: calc(var(--hmx, 11.25px) * 16);
+    overflow-x: auto;
+}
+.canvas svg {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+
+
+/* ============ KOTTA SZERKESZTO (scores) ============ */
+
+h3 {
+    color: #00ff00;
+    font-size: 1.15rem;
+    margin: calc(var(--hmx, 11.25px) * 1.6) 0 calc(var(--hmx, 11.25px) * 0.7) 0;
+}
+
+
+/* Form elemek */
+.form-group { margin-bottom: calc(var(--hmx, 11.25px) * 1.35); }
+label {
+    display: block;
+    margin-bottom: calc(var(--hmx, 11.25px) * 0.45);
+    font-weight: bold;
+    font-size: 1.05rem;
+    color: #00ff00;
+}
+input[type="text"], input[type="number"], select {
+    background: #333;
+    color: #fff;
+    border: 1px solid #555;
+    padding: 0 calc(var(--hmx, 11.25px) * 1.05);
+    height: var(--btn-fix-h, 2.6rem);
+    border-radius: 5px;
+    font-size: 14px;
+    box-sizing: border-box;
+}
+input[type="text"]:focus, input[type="number"]:focus, select:focus {
+    outline: none;
+    border-color: #007acc;
+}
+.select-row { display: flex; gap: calc(var(--hmx, 11.25px) * 0.9); align-items: flex-end; flex-wrap: wrap; }
+
+/* A beviteli mezok szelessege (a select-row-ban flex-grow:1 kap). */
+.field-grow { flex: 1 1 12rem; min-width: 0; }
+.field-grow input[type="text"], .field-grow select { width: 100%; }
+
+/* --- Szerkeszto-vaszon (#paper) — a kotta helye --- */
+#paper {
+    position: relative;
+    background: #fff;
+    border: 3px solid #444;
+    border-radius: 10px;
+    padding: calc(var(--hmx, 11.25px) * 1.05);
+    margin: calc(var(--hmx, 11.25px) * 1.35) auto;
+    width: 100%;
+    max-width: 1100px;
+    box-sizing: border-box;
+    color: #000;
+}
+/* A #paper fokuszalhato (tabindex="-1"), hogy ujrarajzolaskor a lap NE
+   ugorjon a tetejere — de a fokusz-keret NE latszodjon. */
+#paper:focus { outline: none; }
+
+/* A vonalrendszer (a sajat rajzolo tolti fel SVG-vel). */
+.staff-system {
+    position: relative;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+/* A kattinthato racs: a hangjegy-felvetel helye (a vászon fole, atlatszoan). */
+.note-grid {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    cursor: crosshair;
+}
+
+/* Fejlec a vaszon felett: utem-lepteto + utemmutato + kapcsolok. */
+.editor-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: calc(var(--hmx, 11.25px) * 1.4);
+    flex-wrap: wrap;
+    margin-bottom: calc(var(--hmx, 11.25px) * 1.35);
+}
+.editor-group {
+    display: flex;
+    align-items: center;
+    gap: calc(var(--hmx, 11.25px) * 0.7);
+    flex-wrap: wrap;
+}
+.editor-group .bar-indicator { min-width: 6rem; }
+
+/* --- AKTIV betoltesek (dobkeszlet + kotta) — az index.css-szel AZONOS --- */
+.active-score {
+    color: #fff;
+    font-weight: bold;
+    font-size: 1.05rem;
+}
+.active-info {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: calc(var(--hmx, 11.25px) * 2.4);
+    flex-wrap: wrap;
+    padding-top: calc(var(--hmx, 11.25px) * 0.7);
+}
+/* Egy aktív-sor: cimke + ertek. */
+.active-line {
+    display: flex;
+    align-items: baseline;
+    gap: calc(var(--hmx, 11.25px) * 0.7);
+    flex-wrap: wrap;
+}
+.active-line label {
+    margin-bottom: 0;
+    white-space: nowrap;
+}
+
+/* --- A SZERKESZTO-ALLAPOT (melyik kotta van a szerkesztoben) ----------
+   CSAK EZ a res van kiemelve (zold keret) — az utemmutato/hossz NEM.
+   Igy egyertelmu, hogy ez a SZERKESZTO allapota, nem az aktiv kotta. */
+.editor-state {
+    display: inline-flex;
+    align-items: baseline;
+    gap: calc(var(--hmx, 11.25px) * 0.4);
+    background: #1a2a1a;                  /* halvany zold hatter */
+    border: 1px solid #2f5f2f;            /* zold keret */
+    border-radius: 6px;
+    padding: calc(var(--hmx, 11.25px) * 0.25) calc(var(--hmx, 11.25px) * 0.7);
+}
+.editor-state label { margin-bottom: 0; }
+.editor-state .active-score {
+    color: #fff;
+    font-weight: bold;
+    font-size: 1.05rem;
+}
+
+/* --- Hangszer-paletta --- */
+.palette {
+    display: flex;
+    flex-wrap: wrap;
+    gap: calc(var(--hmx, 11.25px) * 0.7);
+    margin-bottom: calc(var(--hmx, 11.25px) * 1.35);
+}
+/* A szunet-sor: kozvetlenul a hangszerek alatt (nincs extra felso hezag). */
+#paletteExtra:empty { display: none; }
+.palette-btn {
+    background: #333;
+    color: #fff;
+    border: 2px solid #555;
+    border-radius: 5px;
+    padding: calc(var(--hmx, 11.25px) * 0.4) calc(var(--hmx, 11.25px) * 0.8);
+    cursor: pointer;
+    font-size: 0.9rem;
+    font-weight: bold;
+    height: var(--btn-fix-h, 2.6rem);
+    white-space: nowrap;
+}
+.palette-btn:hover { background: #444; }
+.palette-btn.active {
+    background: #00aa00;
+    border-color: #00ff00;
+    color: #fff;
+}
+/* A SZÜNET gomb (nincs MIDI-je, csak jel). */
+.palette-btn.palette-rest {
+    background: #2a2a2a;
+    border-color: #777;
+    color: #ffcc00;
+    font-style: italic;
+}
+.palette-btn.palette-rest.active {
+    background: #00aa00;
+    border-color: #00ff00;
+    color: #fff;
+    font-style: normal;
+}
+/* Az AKCENTUS gomb (a meglevo hangot JELOLI, nem uj hang). */
+.palette-btn.palette-accent {
+    background: #2a2a2a;
+    border-color: #777;
+    color: #00ccff;
+    font-style: italic;
+}
+.palette-btn.palette-accent.active {
+    background: #00aa00;
+    border-color: #00ff00;
+    color: #fff;
+    font-style: normal;
+}
+/* A GERENDA gomb (a meglevo hang GERENDAZASAT irja felul: + hozzaad / - elvesz). */
+.palette-btn.palette-beam {
+    background: #2a2a2a;
+    border-color: #777;
+    color: #d980ff;
+    font-style: italic;
+}
+.palette-btn.palette-beam.active {
+    background: #00aa00;
+    border-color: #00ff00;
+    color: #fff;
+    font-style: normal;
+}
+
+/* A SZUNET + AKCENTUS kozos sora (a hangszerek ALATT, szorosan). */
+.palette.palette-extra {
+    margin-top: 0;
+    margin-bottom: calc(var(--hmx, 11.25px) * 1.35);
+}
+
+/* --- Mod-valaszto (+ / -) + az UNDO gomb (jobbra) ------------------- */
+.mode-row {
+    display: flex;
+    gap: calc(var(--hmx, 11.25px) * 2.2);
+    align-items: center;
+    margin-top: calc(var(--hmx, 11.25px) * 0.6);
+    margin-bottom: calc(var(--hmx, 11.25px) * 1.35);
+    font-size: 0.95rem;
+}
+.mode-row label {
+    display: inline-flex;
+    align-items: center;
+    gap: calc(var(--hmx, 11.25px) * 0.55);
+    cursor: pointer;
+    font-weight: bold;
+    color: #222;
+}
+.mode-row .plus  { color: #0a7a0a; }
+.mode-row .minus { color: #cc2222; }
+/* Az undo gomb: csak az emoji, KICSI (a lapozo nyilakhoz hasonlo meret). */
+.btn-action.btn-undo {
+    padding: 0;
+    width: 30px;
+    min-width: 30px;
+    height: 30px;
+    line-height: 30px;
+    font-size: 15px;
+    border-radius: 50%;
+    margin: 0;
+    vertical-align: middle;
+}
+
+/* Log */
+.log {
+    background: #000; color: #00ff00;
+    padding: calc(var(--hmx, 11.25px) * 1.05);
+    font-family: monospace;
+    height: 140px;
+    overflow-y: auto;
+    border-radius: 5px;
+    margin-top: calc(var(--hmx, 11.25px) * 1.8);
+    border: 1px solid #333;
+    text-align: left;
+}
+
+
+
+
+
+/* ============ STATISZTIKA (stats) ============ */
+
+
+/* Kereso sor */
+.filter-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+    flex-wrap: wrap;
+}
+.search-input {
+    background: #333;
+    color: #fff;
+    border: 1px solid #555;
+    padding: 0 12px;
+    height: var(--btn-fix-h, 2.6rem);
+    border-radius: 5px;
+    font-size: 0.95rem;
+    box-sizing: border-box;
+    flex: 1 1 auto;
+    min-width: 0;
+    max-width: 420px;
+}
+.search-input:focus { outline: none; border-color: #007acc; }
+.stats-count { color: #aaa; font-size: 0.9rem; }
+
+/* Tablazat (a vizszintes tulleadas elkerulesere tekerheto) */
+.table-wrap {
+    width: 100%;
+    overflow-x: auto;
+}
+table {
+    width: 100%;
+    border-collapse: collapse;
+    /* A tabla NEM kell 900px szeles legyen: a rovidebb oszlopok (BPM,
+       Ossz. ido, Pontossag) kisebb helyen is elfernek, igy mobilon
+       kevesebbet kell gorgetni. A hosszu szoveg (kotta neve) kapja
+       a maradek helyet. */
+    min-width: 560px;
+}
+th, td {
+    border: 1px solid #444;
+    padding: 8px 10px;
+    text-align: center;
+    font-size: 0.9rem;
+    white-space: nowrap;
+}
+th {
+    background: #333;
+    color: #00ff00;
+    cursor: pointer;
+    user-select: none;
+}
+th:hover { background: #3d3d3d; }
+tbody tr:nth-child(even) { background: #262626; }
+tbody tr:hover { background: #303030; }
+td.kotta { text-align: left; }
+.empty-row { color: #888; font-style: italic; padding: 16px; }
+
+/* A STATISZTIKA tabla oszlop-szelessegei: a datum, BPM, ossz. ido es a
+   pontossag a TARTALOMHOZ igazodik (1% + nowrap). A KOTTA neve kb. a
+   tabla 2/3-at kapja, a MUVELETEK oszlopa pedig a maradekot (hogy a
+   harom gomb kenyelmesen elferjen). */
+#statsTable th:nth-child(1), #statsTable td:nth-child(1),
+#statsTable th:nth-child(3), #statsTable td:nth-child(3),
+#statsTable th:nth-child(4), #statsTable td:nth-child(4),
+#statsTable th:nth-child(5), #statsTable td:nth-child(5) {
+    width: 1%;
+    padding-left: 6px;
+    padding-right: 6px;
+}
+/* A KOTTA oszlop: a tabla 2/3-a. */
+#statsTable th:nth-child(2), #statsTable td:nth-child(2) { width: 66%; }
+/* A MUVELETEK oszlop: a maradek (a gomboknak boven). */
+#statsTable th:nth-child(6), #statsTable td:nth-child(6) { width: auto; }
+.btn-cell { white-space: nowrap; }
+
+/* Sor-gombok (a kozos buttons.css .btn-arrow mintajara, de kicsiben) */
+.btn-sm {
+    border: none;
+    border-radius: 4px;
+    color: #fff;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 0.8rem;
+    padding: 5px 9px;
+    margin: 0 2px;
+}
+.btn-sm:hover { filter: brightness(1.15); }
+.btn-sm-info { background: #17a2b8; }
+.btn-sm-log { background: #6f42c1; }
+.btn-sm-del { background: #dc3545; }
+
+/* Reszletek-dialog: szelesebb, mint az alap */
+.dialog-box-wide { width: 640px; }
+
+/* A reszletek osszefoglalo: ket oszlopos sorok (cimke balra, ertek jobbra). */
+.summary-grid {
+    border: 1px solid #3a3a3a;
+    border-radius: 6px;
+    padding: 4px 12px;
+    margin-bottom: 12px;
+}
+.summary-grid .kv {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    padding: 7px 0;
+    border-bottom: 1px solid #333;
+    font-size: 0.95rem;
+}
+.summary-grid .kv:last-child { border-bottom: none; }
+.summary-grid .kv span { color: #aaa; }
+.summary-grid .kv b { color: #fff; text-align: right; }
+
+/* A minositestek jelmagyarazata egy sorban. */
+.rating-row {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 0;
+    margin-bottom: 14px;
+    border: 1px solid #3a3a3a;
+    border-radius: 6px;
+    font-size: 1rem;
+    font-weight: bold;
+}
+.rating-row .r-perfect { color: #28a745; }
+.rating-row .r-good    { color: #ffc107; }
+.rating-row .r-off     { color: #dc3545; }
+.rating-row .r-skip    { color: #888; }
+
+
+/* Hangszerenkenti kartya (szellos). */
+.pad-card {
+    background: #333;
+    border: 1px solid #444;
+    border-radius: 5px;
+    padding: 12px 16px;
+    margin-bottom: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 14px;
+    font-size: 0.95rem;
+    line-height: 1.5;
+}
+.pad-card b { color: #fff; }
+.pad-skip { color: #888; }
+.pad-acc { color: #17a2b8; font-weight: bold; }
+.pad-off { color: #ffc107; font-weight: bold; }
+
+/* Log (a tobbi oldallal egyezo: fekete hatter, zold monospace szoveg). */
+.log {
+    background: #000; color: #00ff00; padding: 12px; font-family: monospace;
+    /* MOBILON a fix 100px tul kicsi: legalabb 100px, de a kepernyo 40%-aig no. */
+    height: auto; min-height: 100px; max-height: 40vh;
+    overflow-y: auto; border-radius: 5px; margin-top: 20px; border: 1px solid #333;
+    font-size: 1rem;
+}
+
+
+
+
+
+/* ============ GYAKORLO (index) ============ */
+
+/* =====================================================================
+   MOBIL (max-width: 820px)
+   =====================================================================
+   A cel: a gombok FERJENEK el a kisebb kepernyon, es az ekezetes magyar
+   betuk is OLVASHATOK legyenek. A kotta meretet (index.js MEASURE_PX)
+   NEM erintjuk — az kulon kerdes.
+   ===================================================================== */
+@media (max-width: 820px) {
+    /* A gombok kisebbek: igy 2-3 gomb is elfer egy sorban (390px-en). */
+    :root {
+        --btn-fix-w: 9rem;
+        --btn-fix-h: 2.2rem;
+    }
+
+    /* A html alap-betumeret NAGYOBB legyen mobilon (a regi 0.42vw+0.62vh
+       tul kicsi volt ~12px). A viewport szelesseghez aranyos, de van
+       also/folso korlat, hogy olvashato maradjon. */
+    html { font-size: clamp(11px, 3.2vw, 15px); }
+
+    /* A navigacio (top-bar): ha nem fer el egy sorban, TORDELJEN es
+       kozepre igazodjon (a gombok EGYFORMA merete megmarad). */
+    .top-bar {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 6px;
+    }
+
+    /* A hosszu gomb-feliratok ne csusszanak ki. */
+    .btn-action { white-space: normal; }
+}
+
+/* Nagyon kicsi kepernyo (telefon allova): meg kisebb gombok. */
+@media (max-width: 420px) {
+    :root {
+        --btn-fix-w: 7.5rem;
+        --btn-fix-h: 2.1rem;
+    }
+    html { font-size: clamp(11px, 3.6vw, 14px); }
+}
+
+
+
+/* index.css
+   Gyakorlo oldal stilusai. A gombok/lapozo/log a KOZOS css/buttons.css-ben
+   vannak. A hangjegy-jelek (fej/szar/gerenda) itt vannak (a kotta-rajzolo
+   osztalyai).
+   A --hmx a vonalkoz/fejmeret, es minden meret ebbol szamol (calc). */
+
+/* A kotta alapegysege: a vonalkoz = a fejmeret.
+   FIX ertek (nem vh), hogy kiszamithato legyen; mobilra @media csokkenti.
+   A kotta skalaja 1x (a #paper max-width eleg a sornak), ezert a vonalkoz
+   a kepernyon PONTOSAN a --hmx erteke (PC-n 11.25px). */
+:root {
+    --hmx: 11.25px;
+}
+
+/* Mobilon kisebb a kotta (keskeny kepernyo). */
+@media (max-width: 820px) {
+    :root {
+        --hmx: 10px;
+    }
+}
+@media (max-width: 520px) {
+    :root {
+        --hmx: 8px;
+    }
+}
+/* JS-bol is beallithato (a rajzolo olvassa); a CSS adja az alapot. */
+
+html,
+body {
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #1e1e1e;
+    color: #fff;
+    text-align: center;
+    padding: calc(var(--hmx, 11.25px) * 1.8);
+    /* A body padding-je a SZELESSEGEN BELUL legyen (border-box). */
+    box-sizing: border-box;
+}
+
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    background: #2a2a2a;
+    padding: calc(var(--hmx, 11.25px) * 1.8);
+    border-radius: 8px;
+    border: 1px solid #444;
+    text-align: left;
+}
+
+h1 {
+    text-align: center;
+    color: #00ff00;
+    margin: 0 0 calc(var(--hmx, 11.25px) * 2.2) 0;
+}
+
+/* A sorok a KOTTA szelessegehez igazodnak (l. a #paper max-width-jet):
+   igy minden vezerlo a kotta bal szeletol indul, es nem log tul a jobb
+   szelen. Mobilon (l. a media blokkot) ez a korlat torlodik, es a sorok
+   a kepernyo szelesseget hasznaljak (ahogy eddig). */
+.form-group {
+    margin-bottom: calc(var(--hmx, 11.25px) * 1.35);
+    max-width: 950px;
+    margin-left: auto;
+    margin-right: auto;
+}
+label { display: block; margin-bottom: calc(var(--hmx, 11.25px) * 0.45); font-weight: bold; font-size: 1.15rem; color: #00ff00; }
+
+select {
+    background: #333;
+    color: #fff;
+    border: 1px solid #555;
+    padding: 0 calc(var(--hmx, 11.25px) * 1.05);
+    height: var(--btn-fix-h, 2.6rem);
+    border-radius: 5px;
+    font-size: 0.95rem;
+    width: 100%;
+    box-sizing: border-box;
+}
+select:focus { outline: none; border-color: #007acc; }
+
+/* (A .select-row / .step-block / .step-head osztalyok TOROLVE: az aktív
+   készlet/kotta sorok mar nem ezeket hasznaljak. A .select-row a drums.css-ben
+   megvan, mert a drums.html azt hasznalja.) */
+
+/* Az aktív kotta neve (a gyakorloban a betoltott kottat mutatja). */
+.active-score {
+    color: #fff;
+    font-weight: bold;
+    font-size: 1.05rem;
+}
+
+/* --- Vezérlők: KÉT OSZLOP ---
+   BAL: a gyakorlás-vezérlők egyben (gombok + csúszkák + kapcsolók).
+   JOBB: felül a TEMPÓ, alul az AKTÍV betöltöttek (külön blokkok). */
+.control-row {
+    display: flex;
+    align-items: flex-start;
+    /* A ket blokk a sor KET SZELERE kerul (a kozepen nem marad ures res). */
+    justify-content: space-between;
+    gap: calc(var(--hmx, 11.25px) * 1.4);
+    flex-wrap: wrap;
+}
+/* BAL oldal: az eszkoz-kereses gomb. `0 0 auto`: csak a tartalom szelessege,
+   igy a TEMPO a sor JOBB SZELERE kerul (space-between). */
+.control-practice {
+    flex: 0 0 auto;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    /* A blokkok kozti res ARANYOS a --hmx-bol (PC-n ~4.5px, mobilon ~3.2px). */
+    gap: calc(var(--hmx, 11.25px) * 0.4);
+}
+/* A felső rész: gombok (bal) + csúszkák (jobbra, EGYMÁS MELLETT), egy sorban. */
+.practice-top {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: calc(var(--hmx, 11.25px) * 1.4);
+    flex-wrap: wrap;
+}
+/* --- DINAMIKUS VEZERLO -------------------------------------------------
+   A gyakorlas/tempo sor ALATT, az aktiv info FOLOTT.
+   HAROM onallo BLOKK, mindegyikben a SZOVEG felul es a hozza tartozo
+   VEZERLO kozvetlenul alatta (a kettő szorosan egyutt marad):
+     1) Dinamikus BPM              -> be-ki switch
+     2) Dinamikus valtas ... utan  -> loop csuszka (1-5)
+     3) Dinamikus BPM valtas       -> BPM valtas csuszka (1-5)
+   A panel HATTERREL + KERETTEL KIEMELT (mint a szerkeszto allapot-savja),
+   hogy latszodjon: minden benne levo vezerlo egy csoporthoz tartozik.
+   A szelesseg csak akkora, mint a tartalomnak kell (nem teljes sor),
+   igy a doboz kozepen all. Asztali nezetben a 3 blokk egymas mellett,
+   mobilon egymas alatt van (l. a media blokkot). */
+.dyn-panel {
+    margin-top: calc(var(--hmx, 11.25px) * 0.9);
+    /* A csoportok EGYMÁS MELLETT, ha elférnek; különben egymás ALATT
+       (flex-wrap). Középre igazítva, mint eddig. */
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: flex-start;
+    gap: calc(var(--hmx, 11.25px) * 1.4) calc(var(--hmx, 11.25px) * 1.4);
+}
+/* Egy CSOPORT (Ismétlés-csoport / Dinamikus-csoport): a tagjai EGYMÁS
+   MELLETT vannak; ha keskeny a hely, a csoporton BELÜL is törhetnek.
+   UGYANAZ a stílus, mint a korábbi közös dobozé (zöld hátér + keret),
+   így továbbra is látszik, hogy a benne lévő vezérlők egy csoporthoz
+   tartoznak. */
+.dyn-group {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: center;
+    gap: calc(var(--hmx, 11.25px) * 1.2);
+    background: #1a2a1a;
+    border: 1px solid #2f5f2f;
+    border-radius: 8px;
+    padding: calc(var(--hmx, 11.25px) * 0.7) calc(var(--hmx, 11.25px) * 1.2);
+}
+/* Egy blokk: SZOVEG + VEZERLO egymas alatt, KOZEPEN. */
+.dyn-cell {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: calc(var(--hmx, 11.25px) * 0.3);
+}
+/* Ha a blokkban levo vezerlo LE VAN TILTVA (pl. a valtas-csuszka ismetles
+   nelkul), a teljes blokk HALVANY lesz — igy latszik, hogy nem hasznalhato.
+   Ugyanaz a minta, mint a "bal/jobb" switch-eknel (repeat-side). */
+.dyn-cell:has(input:disabled) {
+    opacity: 0.4;
+}
+.dyn-cell:has(input:disabled) .dyn-cell-label {
+    color: #7a9a7a;             /* a zold is halvanyabb */
+}
+.dyn-cell:has(input[type="range"]:disabled) {
+    cursor: not-allowed;
+}
+.dyn-cell-label {
+    font-size: 1.05rem;
+    font-weight: bold;
+    color: #00ff00;
+    text-align: center;
+    white-space: nowrap;
+}
+/* A szoveg utani SZAM: FEHER (jol latszik a zold szoveg utan). */
+.dyn-cell-label b {
+    color: #fff;
+}
+/* A "+-" (plusz-minusz) JEL egymas ALA illesztve (mint a valodi ± jel),
+   FEHEREN — igy a "Valtaskor: ± 3 BPM" jol olvashato. A jelet ket span
+   adja (felul a "+", alul a "-"), szorosan egymas alatt; nem kell hozza
+   kulon id, a JS-t nem erinti. */
+.dyn-cell-label .pm {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    line-height: 0.42;          /* szoros egymas ala */
+    vertical-align: middle;     /* a szoveghez igazitva */
+    color: #fff;                /* FEHER (mint a szam) */
+    font-weight: bold;
+    font-size: 0.85em;          /* kicsit kisebb, hogy ne nyuljon meg a sor */
+}
+/* A csuszka + a fölötte levo csikok (a 2-3-4 pozíciónál). */
+.slider-wrap {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+}
+.slider-wrap .ticks {
+    display: flex;
+    justify-content: space-between;
+    width: calc(var(--hmx, 11.25px) * 16);
+    padding: 0 calc(var(--hmx, 11.25px) * 0.6);
+    box-sizing: border-box;
+    margin-bottom: 2px;
+}
+.slider-wrap .ticks span {
+    display: block;
+    width: 2px;
+    height: 0;                            /* az 1. es 5. helyen NINCS csik */
+    background: #777;
+}
+.slider-wrap .ticks span.tick { height: 8px; }
+.slider-wrap input[type=range] {
+    width: calc(var(--hmx, 11.25px) * 16);
+    accent-color: #28a745;
+    cursor: pointer;
+}
+
+/* JOBB oldal: a TEMPO blokk. FONTOS: `flex: 0 0 auto`, hogy CSAK akkora
+   legyen, mint a tartalma — igy a sor JOBB SZELERE kerul (a kotta jobb
+   szelEHEZ igazodva), es nem csuszik beljebb. */
+.control-right {
+    flex: 0 0 auto;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: calc(var(--hmx, 11.25px) * 1.4);
+}
+/* A gombok (Dob keresése, Gyakorlás). */
+.control-buttons {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: calc(var(--hmx, 11.25px) * 0.7);
+}
+/* A TEMPÓ blokk: a cím felül, alatta a léptető gombok. */
+.control-bpm {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+/* A TEMPO a jobb szelre igazitva (a .control-right flex-end-jenek megfeleloen). */
+.control-right .control-bpm {
+    align-items: flex-end;
+}
+/* A jobb oldali oszlop: a metronom-kapcsolók (a felső sorban).
+   A .control-toggles flex; a .control-right align-items: flex-end
+   jobbra igazítja a metronom blokkot. */
+.control-right .control-toggles {
+    justify-content: flex-end;
+}
+/* Az AKTÍV betöltöttek (dobkészlet + kotta) — KÜLÖN sorban, egymás MELLETT. */
+.active-info {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: calc(var(--hmx, 11.25px) * 2.4);
+    flex-wrap: wrap;
+    padding-top: calc(var(--hmx, 11.25px) * 0.7);
+}
+/* Egy aktív-sor: cimke + ertek. */
+.active-line {
+    display: flex;
+    align-items: baseline;
+    gap: calc(var(--hmx, 11.25px) * 0.7);
+    flex-wrap: wrap;
+}
+.active-line label {
+    margin-bottom: 0;
+    white-space: nowrap;
+}
+.control-toggles {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: calc(var(--hmx, 11.25px) * 0.7) calc(var(--hmx, 11.25px) * 1.4);
+}
+/* --- GYAKORLAS-SAV (kozvetlenul a kotta FOLOTT) ------------------------
+   BAL oldalon a metronom-kapcsolok (hang / vonal / 1-4),
+   JOBB oldalon a GYAKORLAS (vagy Leallitas) gomb.
+   A ket oldal a sor ket szelere kerul (space-between), igy a gomb
+   keznel van, de nem log ossze a kapcsolokkal. */
+.practice-bar {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: calc(var(--hmx, 11.25px) * 1.4);
+    flex-wrap: wrap;
+}
+/* A gyakorlas-sav JOBB oldala: a LAPOZO (elozo/kovetkezo sor + utem-jelzo)
+   es a GYAKORLAS gomb egymas MELLETT. A lapozo a kottan KIVUL van, igy a
+   kotta folott nincs felesleges hely. */
+.practice-bar-right {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: calc(var(--hmx, 11.25px) * 1.2);
+    flex-wrap: wrap;
+}
+/* Az "1 <-> 4" csuszka a Metronom-vonal MELLETT van (a metronomhoz tartozik);
+   a .control-toggles gap-je adja a terkozt, ezert kulon igazitas nem kell. */
+.control-beatmode {
+    margin-left: 0;
+}
+
+/* --- Tempo --- */
+/* A cim a gombok KOZOTT, egy sorban — kisebb betuvel. */
+.bpm-title {
+    text-align: center;
+    font-weight: bold;
+    color: #00ff00;
+    font-size: 1.3rem;
+    line-height: 1;
+    white-space: nowrap;
+}
+.bpm-title b {
+    color: #fff;
+    font-size: 1.7rem;
+}
+/* A lepteto gombok EGY sorban, KOZEPEN: balra a csokkento nyilak (3-2-1),
+   kozepen a cim, jobbra a novelo nyilak (1-2-3). */
+.bpm-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: nowrap;
+    gap: 0;                     /* NINCS gap — minden elem SAJAT margot kap */
+}
+/* A nyil-gombok: egymas kozott 0.45em (a ket szomszed margoja adja ki). */
+.bpm-row .btn-small {
+    margin: 0 calc(var(--hmx, 11.25px) * 0.225);
+}
+/* A szoveg: KISEBB res a nyilakhoz kepest — KULON allithato ezzel az egy szammal. */
+.bpm-title {
+    margin: 0 calc(var(--hmx, 11.25px) * 0.125);
+}
+/* A legszelso nyilak kifele ne toljanak (a sor szelen ne legyen margo). */
+.bpm-row .btn-small:first-child { margin-left: 0; }
+.bpm-row .btn-small:last-child { margin-right: 0; }
+.btn-small {
+    background: #444;
+    color: #fff;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: bold;
+    /* FELE olyan szeles gomb (a magassag marad) + a nyilak kozepen. */
+    padding: 0 calc(var(--hmx, 11.25px) * 0.15);
+    min-width: calc(var(--hmx, 11.25px) * 1.0);
+    height: var(--btn-fix-h, 2.6rem);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 auto;
+}
+/* Az SVG nyíl: a gomb szoveg-szinet orokli (currentColor), VÉKONY + MAGAS. */
+.bpm-arrow {
+    width: calc(var(--hmx, 11.25px) * 1.2);
+    height: calc(var(--hmx, 11.25px) * 2.4);
+    display: block;
+    color: #00ff00;                 /* a nyilak ZOLDEK (a szoveg-szin orokles helyett) */
+}
+.btn-small:hover { background: #555; }
+/* Letiltott BPM-gomb (futas kozben): halvany, nem kattintható. */
+.btn-small:disabled { background: #2e2e2e; color: #666; cursor: not-allowed; }
+.btn-small:disabled:hover { background: #2e2e2e; }
+
+/* --- Kapcsolok --- */
+.toggle-container {
+    display: inline-flex;
+    align-items: center;
+    gap: calc(var(--hmx, 11.25px) * 0.7);
+    cursor: pointer;
+    user-select: none;
+    margin-bottom: 0;
+    height: var(--btn-fix-h, 2.6rem);
+}
+.toggle-label {
+    font-size: 0.95rem;
+    font-weight: bold;
+    color: #fff;
+    white-space: nowrap;
+}
+.toggle-container input {
+    cursor: pointer;
+    width: 1.15rem;
+    height: 1.15rem;
+    accent-color: #28a745;
+    margin: 0;
+}
+
+/* --- Csuszkakapcsolo (.switch): a "Dinamikus" kapcsolo.
+   Mas kinezet, mint a tobbi (negyzetes) kapcsolo: sav + kerek fogantyu.
+   Szinek a lots.md szerint: zold = BE, szurke = KI, zold felirat.
+   Minden meret ARANYOS (a --btn-fix-h-hoz igazodik, nincs fix px). --- */
+.switch {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: calc(var(--hmx, 11.25px) * 0.7);
+    height: var(--btn-fix-h, 2.6rem);
+    cursor: pointer;
+    user-select: none;
+}
+/* A checkbox elrejtve, de ELERHETO marad (billentyuzet/fokusz). */
+.switch input {
+    position: absolute;
+    opacity: 0;
+    width: 1px;
+    height: 1px;
+    margin: 0;
+    pointer-events: none;
+}
+/* A sav: a magassag/meret a gombokhoz aranyos. */
+.switch-track {
+    position: relative;
+    display: inline-block;
+    flex: 0 0 auto;
+    width: calc(var(--btn-fix-h, 2.6rem) * 1.15);
+    height: calc(var(--btn-fix-h, 2.6rem) * 0.55);
+    background: #555;                       /* KI: szurke */
+    border-radius: 999px;
+    transition: background 0.15s ease;
+}
+/* A kerek fogantyu. */
+.switch-track::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: calc(var(--btn-fix-h, 2.6rem) * 0.06);
+    width: calc(var(--btn-fix-h, 2.6rem) * 0.43);
+    height: calc(var(--btn-fix-h, 2.6rem) * 0.43);
+    background: #fff;
+    border-radius: 50%;
+    transform: translateY(-50%);
+    transition: transform 0.15s ease;
+}
+/* BE: zold sav + a fogantyu jobbra csuszik. */
+.switch input:checked + .switch-track { background: #28a745; }
+.switch input:checked + .switch-track::after {
+    transform: translateY(-50%) translateX(calc(var(--btn-fix-h, 2.6rem) * 0.6));
+}
+/* Fokusz: lathato keret (akadalymentesseg). */
+.switch input:focus-visible + .switch-track {
+    outline: 2px solid #00ff00;
+    outline-offset: 2px;
+}
+/* A felirat: ZOLD (lots.md: zold feliratok). */
+.switch-label {
+    font-size: 0.95rem;
+    font-weight: bold;
+    color: #00ff00;
+    white-space: nowrap;
+}
+
+/* --- ISMETLES-SZAKASZ sor (kezdet / veg / ismetles) -------------------- */
+.repeat-row {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: calc(var(--hmx, 11.25px) * 2.4);
+    flex-wrap: wrap;
+    padding-top: calc(var(--hmx, 11.25px) * 0.7);
+    padding-bottom: calc(var(--hmx, 11.25px) * 0.7);
+}
+/* A szakasz-cimke: csak MAGYARAZO szoveg a kapcsolok elott (nem vezerlo).
+   Ugyanaz a zold, mint a tobbi cimke, hogy egyertelmu legyen a csoport. */
+.repeat-title {
+    font-size: 1.05rem;
+    font-weight: bold;
+    color: #00ff00;
+    white-space: nowrap;
+}
+/* Egy csoport: checkbox + switch egymas mellett. */
+.repeat-group {
+    display: flex;
+    align-items: center;
+    gap: calc(var(--hmx, 11.25px) * 0.9);
+}
+/* A "Bal <-> Jobb" switch: kicsit mas a felirata, ezert kisebb. */
+.repeat-side .switch-label {
+    font-size: 0.85rem;
+    color: #ccc;
+}
+/* Ha a checkbox KI van kapcsolva, a "bal/jobb" switch HALVANY es inaktiv. */
+.switch.repeat-side:has(input:disabled) {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+.switch.repeat-side:has(input:disabled) .switch-track {
+    background: #333;
+}
+
+/* --- A kotta "papirja": feher alap. A kotta MERETE felulrol korlatozott
+   (a sor szelessege: bal sav + 2 utem), ezert a #paper is max-ol. --- */
+#paper {
+    position: relative;
+    background: #fff;
+    /* A keret ARANYOS (a --hmx-bol), de FELULROL max 5px — igy PC-n 5px,
+       mobilon kisebb (a kotta meretehez igazodik). A flash csak a SZINT
+       valtja (nincs box-shadow!). A box-shadow (blur) a nagy elem minden
+       ujrarajzolasakor draga volt (mint a kurzornal) — ezert torolve.
+       Nincs `transition` sem, mert az minden utésnél ujra-animalt. */
+    border: min(5px, calc(var(--hmx, 11.25px) * 0.45)) solid #444;
+    border-radius: 10px;
+    padding: calc(var(--hmx, 11.25px) * 1.05);
+    margin: calc(var(--hmx, 11.25px) * 1.35) auto;
+    width: 100%;
+    /* max: a sor (2 utem + bal sav) ~907px + a keret/padding.
+       A .staff-system max-width-je pontosabban korlatoz (a JS adja). */
+    max-width: 950px;
+    box-sizing: border-box;
+    color: #000;
+}
+/* A VISSZAJELZES: csak a keret SZINE valtozik (nincs blur, nincs animacio). */
+#paper.flash-perfect { border-color: #28a745; }
+#paper.flash-good { border-color: #ffc107; }
+#paper.flash-off { border-color: #dc3545; }        /* PONTATLAN */
+#paper.flash-stray { border-color: #555; }         /* NEM ELVART (nem szamit) */
+/* Egy sor = 1 UTEM (egy vonalrendszer).
+   A sorok kozott hely: a .staff-row margoja (aranyos). */
+.staff-row {
+    position: relative;
+    width: 100%;
+    margin-bottom: calc(var(--hmx, 10px) * 3.2);
+}
+.staff-row:last-child { margin-bottom: 0; }
+
+/* A vonalrendszer: a magassagot a JS allitja (az SVG viewBox-hoz igazodva).
+   Nincs fix magassag a CSS-ben. */
+.staff-row .staff-system {
+    position: relative;
+    width: 100%;
+    background: #fff;
+    overflow: visible;
+}
+
+/* A koveto vonal (metronom-vonal): a felso sorban fut.
+   HANGSÜLYOS negyeden SOTETZOLD, a hangsulytalan negyeden VILAGOSZOLD.
+   TELJESITMENY: a kurzor pozicioja TRANSFORM-mal all (nem left/top-pal),
+   mert a transform NEM valt ki layout-ot (csak a compositor dolgozik).
+   A box-shadow ELHAGYVA (minden frame-ben ujrarajzolodna -> lagg). */
+#cursorLine {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 2px;
+    height: 0;                          /* a JS allitja (px) */
+    background-color: #00a000;          /* hangsulyos: sotetzold */
+    border-radius: 1px;
+    display: none;
+    pointer-events: none;
+    z-index: 20;
+    will-change: transform;             /* GPU-ra tesszuk a kurzort */
+    transform: translate3d(0, 0, 0);
+}
+/* Hangsulytalan negyed: vilagoszold (halvanyabb). */
+#cursorLine.weak {
+    background-color: #7fff7f;
+}
+
+/* --- KESZULJ / 4-3-2-1 overlay (a kotta KOZEPEN) ---------------------
+   ATLATSZO zold szoveg, a kotta lathato marad. TELJESITMENY: NINCS
+   box-shadow/text-shadow (blur -> draga repaint), es NINCS transition
+   (folyamatos repaint). Az atlatszoseg a `color: rgba(...)`-bol jon,
+   nem `opacity`-bol. A JS csak VALTOZASKOR irja a szoveget. */
+#countOverlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;      /* a kattintas atmegy a kottara */
+    z-index: 10;               /* a kotta fölött */
+}
+#countOverlay.on { display: flex; }
+#countOverlayText {
+    /* FIX, jol latható meret. FONTOS: NEM hasznalunk `clamp()`-et a
+       `--hmx`-szel, mert egyes bongeszokben a `calc(var())` a `clamp`-en
+       belul 0-t ad -> a szoveg KICSI marad. A fix `rem` mindig jo.
+       `rem` = a gyoker-betumeret (a `html { font-size }`-bol). */
+    font-size: 4.5rem;
+    font-weight: bold;
+    /* ERŐS KEK: a feher kottan a zold tul halvany volt. Az elenk kek
+       jol latszik, de meg atlatszo (a kotta lathato marad). */
+    color: rgba(0, 70, 230, 0.5);
+    line-height: 1;
+    user-select: none;
+}
+/* A DINAMIKUS VALTOZAS visszajelzese ("+" vagy "0"): kicsit NAGYOBB es
+   halvanyabb, hogy jol lathato legyen, de ne zavarja a jatekost.
+   Zold = tortent valtas, piros = nem tortent (a % nem teljesult). */
+#countOverlayText.ok {
+    font-size: 6rem;
+    color: rgba(0, 190, 0, 0.35);
+}
+#countOverlayText.hold {
+    font-size: 6rem;
+    color: rgba(220, 40, 40, 0.35);
+}
+/* KOZEL a kuszobhoz (1-5%-kal kevesebb): SARGA. */
+#countOverlayText.near {
+    font-size: 6rem;
+    color: rgba(230, 170, 0, 0.35);
+}
+
+/* Allapot / beszamolo helye */
+.timing-display {
+    font-size: 1.15rem;
+    font-weight: bold;
+    margin: calc(var(--hmx, 11.25px) * 1.35) 0;
+    /* A beszamolo nagy szama is elferjen (nem ugral a magassag). */
+    min-height: 2.4rem;
+    line-height: 1.1;
+    text-align: center;
+    color: #ddd;
+}
+.timing-display.perfect { color: #28a745; }
+.timing-display.good { color: #ffc107; }
+.timing-display.off { color: #dc3545; }
+/* Beszamolo (4-3-2-1): nagyobb, hangsulyos szam. */
+.timing-display.count {
+    color: #00ff00;
+    font-size: 2.4rem;
+    line-height: 1.1;
+}
+
+/* Log */
+.log {
+    background: #000;
+    color: #00ff00;
+    padding: calc(var(--hmx, 11.25px) * 1.05);
+    font-family: monospace;
+    height: 120px;
+    overflow-y: auto;
+    border-radius: 5px;
+    margin-top: calc(var(--hmx, 11.25px) * 1.8);
+    border: 1px solid #333;
+    text-align: left;
+}
+
+
+/* =====================================================================
+   MOBIL (max-width: 820px) — az ELRENDEZES
+   =====================================================================
+   A KOTTAT NEM ERINTJUK (a #paper es a MEASURE_PX valtozatlan). Itt csak
+   a vezérlők kerülnek egymás ALÁ, hogy elférjenek a keskeny kepernyon.
+   ===================================================================== */
+@media (max-width: 820px) {
+    /* Mobilon a sorok a KEPERNYO szelesseget hasznaljak (a kotta-korlat
+       ilyenkor nem kell — a kotta is a kepernyohoz igazodik). */
+    .form-group {
+        max-width: none;
+    }
+    /* A vezérlő-sor: BAL/KÖZÉP/JOBB egymás ALATT (nem 3 oszlopban). */
+    .control-row {
+        flex-direction: column;
+        align-items: stretch;
+        gap: calc(var(--hmx, 11.25px) * 1.2);
+    }
+    .control-practice,
+    .control-right {
+        align-items: center;
+        flex: 0 0 auto;
+    }
+    /* A DINAMIKUS panel: keskeny kepernyon a csoportok egymas ALATT
+       (a flex-wrap automatikusan tori), a hezagok kisebbek. */
+    .dyn-panel {
+        gap: calc(var(--hmx, 11.25px) * 0.9);
+    }
+    .dyn-group {
+        gap: calc(var(--hmx, 11.25px) * 0.9);
+    }
+    /* A gombok középre (a keskeny sorban is szepen). */
+    .control-buttons,
+    .control-toggles {
+        justify-content: center;
+    }
+    /* A gyakorlas-sav mobilon EGY oszlopba kerul (a kapcsolok felul, a gomb
+       alattuk, kozepen), mert keskeny a hely. */
+    .practice-bar {
+        flex-direction: column;
+        align-items: center;
+    }
+    /* Az ISMETLES-szakasz sor: kisebb hezag, hogy elferjen. */
+    .repeat-row {
+        gap: calc(var(--hmx, 11.25px) * 1.2);
+    }
+    /* A log: mobilon a kepernyo 40%-aig no (a fix 120px tul kicsi). */
+    .log {
+        height: auto;
+        min-height: 110px;
+        max-height: 40vh;
+    }
+    /* A főcím kisebb mobilon. */
+    h1 { font-size: 1.5rem; }
+}
+
+/* FEKVO kepernyo (landscape) mobilon: tobb hely van, kicsit nagyobb minden. */
+@media (max-width: 1000px) and (orientation: landscape) {
+    .log { max-height: 50vh; }
+}
+
+/* =====================================================================
+   KALIBRÁCIÓ (Dobkészlet oldal, legelső sor)
+   =====================================================================
+   A kimeneti késés mérése: a sor a "Dobkészletek" fölött van. A mért
+   értéket a Gyakorló oldal (index.js) vonja le a mérésből. */
+.calib-row {
+    display: flex;
+    gap: calc(var(--hmx, 11.25px) * 0.9);
+    align-items: center;
+    flex-wrap: wrap;
+    background: #22272e;
+    border: 1px solid #3a4250;
+    border-radius: 8px;
+    padding: calc(var(--hmx, 11.25px) * 0.9) var(--hmx, 11.25px);
+    margin-bottom: calc(var(--hmx, 11.25px) * 1.1);
+}
+.calib-info {
+    flex: 1 1 16rem;
+    min-width: 0;
+    color: #cfd8e3;
+    font-size: 0.95rem;
+}
+.calib-info strong { color: #00c8ff; }
+.calib-info span b { color: #00ff88; }
+/* A mérő ("0 / 8") a kalibrációs modalban. */
+.calib-meter {
+    text-align: center;
+    font-size: 1.6rem;
+    font-weight: bold;
+    color: #00ff00;
+    margin: 10px 0 4px;
+    letter-spacing: 0.05em;
+}
+
+

@@ -1,0 +1,28 @@
+=========================================
+ DOB GYAKORLÁS — ÉLŐ LEÜTÉSEK LOG
+ Dátum: 2026. 11. 04. 14:45:52  (UTC: 2026-11-04T14:45:52Z)
+ Kotta: IV_Lecke_26_kotta
+ BPM: 100 => 100
+=========================================
+
+[00215 ms] Hangszer: Snare | Értékelés: KIHAGYOTT | Eltérés: -
+[00316 ms] Hangszer: Snare | Értékelés: KIHAGYOTT | Eltérés: -
+[00519 ms] Hangszer: Snare | Értékelés: KIHAGYOTT | Eltérés: -
+[00615 ms] Hangszer: Snare | Értékelés: KIHAGYOTT | Eltérés: -
+[00817 ms] Hangszer: Snare | Értékelés: KIHAGYOTT | Eltérés: -
+[01116 ms] Hangszer: Snare | Értékelés: KIHAGYOTT | Eltérés: -
+[01415 ms] Hangszer: Snare | Értékelés: KIHAGYOTT | Eltérés: -
+[01516 ms] Hangszer: Snare | Értékelés: KIHAGYOTT | Eltérés: -
+[01713 ms] Hangszer: Snare | Értékelés: KIHAGYOTT | Eltérés: -
+[01815 ms] Hangszer: Snare | Értékelés: KIHAGYOTT | Eltérés: -
+[02017 ms] Hangszer: Snare | Értékelés: KIHAGYOTT | Eltérés: -
+[02615 ms] Hangszer: Snare | Értékelés: KIHAGYOTT | Eltérés: -
+[02716 ms] Hangszer: Snare | Értékelés: KIHAGYOTT | Eltérés: -
+[02919 ms] Hangszer: Snare | Értékelés: KIHAGYOTT | Eltérés: -
+
+-----------------------------------------
+ Elvárt: 14 ütés | Leütött: 0 | Kihagyott: 14
+ Pontosság: 0% | Össz. pontosság: 0%
+ Átlag eltérés: 0 ms | Legnagyobb: 0 ms
+ 🟢 Pontos: 0 | 🟡 Jó: 0 | 🔴 Pontatlan: 0 | ⚪ Kihagyott: 14
+=========================================

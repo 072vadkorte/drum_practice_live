@@ -1,0 +1,34 @@
+=========================================
+ DOB GYAKORLÁS — ÉLŐ LEÜTÉSEK LOG
+ Dátum: 2026. 11. 06. 20:39:13  (UTC: 2026-11-06T20:39:13Z)
+ Kotta: IV_Lecke_29_kotta
+ BPM: 100 => 100
+=========================================
+
+[00159 ms] Hangszer: Snare | Értékelés: KIHAGYOTT | Eltérés: -
+[00369 ms] Hangszer: Snare | Értékelés: KIHAGYOTT | Eltérés: -
+[00471 ms] Hangszer: Snare | Értékelés: KIHAGYOTT | Eltérés: -
+[00671 ms] Hangszer: Snare | Értékelés: KIHAGYOTT | Eltérés: -
+[01071 ms] Hangszer: Snare | Értékelés: KIHAGYOTT | Eltérés: -
+[01380 ms] Hangszer: Snare | Értékelés: KIHAGYOTT | Eltérés: -
+[01580 ms] Hangszer: Snare | Értékelés: KIHAGYOTT | Eltérés: -
+[01679 ms] Hangszer: Snare | Értékelés: KIHAGYOTT | Eltérés: -
+[01879 ms] Hangszer: Snare | Értékelés: KIHAGYOTT | Eltérés: -
+[02289 ms] Hangszer: Snare | Értékelés: KIHAGYOTT | Eltérés: -
+[02591 ms] Hangszer: Snare | Értékelés: KIHAGYOTT | Eltérés: -
+[02791 ms] Hangszer: Snare | Értékelés: KIHAGYOTT | Eltérés: -
+[02889 ms] Hangszer: Snare | Értékelés: KIHAGYOTT | Eltérés: -
+[03100 ms] Hangszer: Snare | Értékelés: KIHAGYOTT | Eltérés: -
+[03199 ms] Hangszer: Snare | Értékelés: KIHAGYOTT | Eltérés: -
+[03799 ms] Hangszer: Snare | Értékelés: KIHAGYOTT | Eltérés: -
+[03911 ms] Hangszer: Snare | Értékelés: KIHAGYOTT | Eltérés: -
+[04111 ms] Hangszer: Snare | Értékelés: KIHAGYOTT | Eltérés: -
+[04209 ms] Hangszer: Snare | Értékelés: KIHAGYOTT | Eltérés: -
+[04409 ms] Hangszer: Snare | Értékelés: KIHAGYOTT | Eltérés: -
+
+-----------------------------------------
+ Elvárt: 20 ütés | Leütött: 0 | Kihagyott: 20
+ Pontosság: 0% | Össz. pontosság: 0%
+ Átlag eltérés: 0 ms | Legnagyobb: 0 ms
+ 🟢 Pontos: 0 | 🟡 Jó: 0 | 🔴 Pontatlan: 0 | ⚪ Kihagyott: 20
+=========================================

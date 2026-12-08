@@ -1,0 +1,325 @@
+{
+    "summary": {
+        "filename": "2026-10-30_17-24_money_beat_boom_schmack_82bpm.json",
+        "logFilename": "2026-10-30_17-24_money_beat_boom_schmack_82bpm.log",
+        "timestamp": "2026-10-30T17:24:18Z",
+        "scoreTitle": "Money_Beat_Boom_Schmack",
+        "startBpm": 80,
+        "endBpm": 82,
+        "bpm": 82,
+        "durationSec": 6.9,
+        "totalHits": 17,
+        "perfectHits": 2,
+        "goodHits": 12,
+        "offHits": 3,
+        "missedHits": 0,
+        "expectedHits": 29,
+        "skippedHits": 12,
+        "accuracyPercent": 82,
+        "accuracyExpectedPercent": 48,
+        "avgOffsetMs": 56.2,
+        "maxOffsetMs": 98,
+        "bpmChanges": 1,
+        "bpmChangesList": [
+            {
+                "loops": 1,
+                "from": 80,
+                "to": 82,
+                "delta": 2
+            }
+        ]
+    },
+    "hits": [
+        {
+            "rating": "perfect",
+            "pad": "Kick",
+            "note": 36,
+            "offsetMs": 19,
+            "timeMs": 19,
+            "measureIndex": 0,
+            "pos": 0,
+            "expected": true
+        },
+        {
+            "rating": "skipped",
+            "pad": "Hi-Hat (Cl)",
+            "note": 42,
+            "offsetMs": 0,
+            "timeMs": 169,
+            "measureIndex": 0,
+            "pos": 0,
+            "expected": true
+        },
+        {
+            "rating": "good",
+            "pad": "Hi-Hat (Cl)",
+            "note": 42,
+            "offsetMs": 39,
+            "timeMs": 414,
+            "measureIndex": 0,
+            "pos": 12,
+            "expected": true
+        },
+        {
+            "rating": "good",
+            "pad": "Snare",
+            "note": 38,
+            "offsetMs": 53,
+            "timeMs": 803,
+            "measureIndex": 0,
+            "pos": 24,
+            "expected": true
+        },
+        {
+            "rating": "skipped",
+            "pad": "Hi-Hat (Cl)",
+            "note": 42,
+            "offsetMs": 0,
+            "timeMs": 867,
+            "measureIndex": 0,
+            "pos": 24,
+            "expected": true
+        },
+        {
+            "rating": "off",
+            "pad": "Hi-Hat (Cl)",
+            "note": 42,
+            "offsetMs": 89,
+            "timeMs": 1214,
+            "measureIndex": 0,
+            "pos": 36,
+            "expected": true
+        },
+        {
+            "rating": "off",
+            "pad": "Kick",
+            "note": 36,
+            "offsetMs": 98,
+            "timeMs": 1598,
+            "measureIndex": 0,
+            "pos": 48,
+            "expected": true
+        },
+        {
+            "rating": "skipped",
+            "pad": "Hi-Hat (Cl)",
+            "note": 42,
+            "offsetMs": 0,
+            "timeMs": 1667,
+            "measureIndex": 0,
+            "pos": 48,
+            "expected": true
+        },
+        {
+            "rating": "off",
+            "pad": "Hi-Hat (Cl)",
+            "note": 42,
+            "offsetMs": 91,
+            "timeMs": 1966,
+            "measureIndex": 0,
+            "pos": 60,
+            "expected": true
+        },
+        {
+            "rating": "good",
+            "pad": "Snare",
+            "note": 38,
+            "offsetMs": 47,
+            "timeMs": 2297,
+            "measureIndex": 0,
+            "pos": 72,
+            "expected": true
+        },
+        {
+            "rating": "good",
+            "pad": "Hi-Hat (Cl)",
+            "note": 42,
+            "offsetMs": 73,
+            "timeMs": 2323,
+            "measureIndex": 0,
+            "pos": 72,
+            "expected": true
+        },
+        {
+            "rating": "good",
+            "pad": "Hi-Hat (Cl)",
+            "note": 42,
+            "offsetMs": 50,
+            "timeMs": 2675,
+            "measureIndex": 0,
+            "pos": 84,
+            "expected": true
+        },
+        {
+            "rating": "good",
+            "pad": "Kick",
+            "note": 36,
+            "offsetMs": 54,
+            "timeMs": 3054,
+            "measureIndex": 1,
+            "pos": 0,
+            "expected": true
+        },
+        {
+            "rating": "skipped",
+            "pad": "Hi-Hat (Cl)",
+            "note": 42,
+            "offsetMs": 0,
+            "timeMs": 3166,
+            "measureIndex": 1,
+            "pos": 0,
+            "expected": true
+        },
+        {
+            "rating": "good",
+            "pad": "Hi-Hat (Cl)",
+            "note": 42,
+            "offsetMs": 68,
+            "timeMs": 3443,
+            "measureIndex": 1,
+            "pos": 12,
+            "expected": true
+        },
+        {
+            "rating": "good",
+            "pad": "Snare",
+            "note": 38,
+            "offsetMs": 56,
+            "timeMs": 3806,
+            "measureIndex": 1,
+            "pos": 24,
+            "expected": true
+        },
+        {
+            "rating": "skipped",
+            "pad": "Hi-Hat (Cl)",
+            "note": 42,
+            "offsetMs": 0,
+            "timeMs": 3865,
+            "measureIndex": 1,
+            "pos": 24,
+            "expected": true
+        },
+        {
+            "rating": "good",
+            "pad": "Hi-Hat (Cl)",
+            "note": 42,
+            "offsetMs": 49,
+            "timeMs": 4174,
+            "measureIndex": 1,
+            "pos": 36,
+            "expected": true
+        },
+        {
+            "rating": "good",
+            "pad": "Kick",
+            "note": 36,
+            "offsetMs": 42,
+            "timeMs": 4542,
+            "measureIndex": 1,
+            "pos": 48,
+            "expected": true
+        },
+        {
+            "rating": "skipped",
+            "pad": "Hi-Hat (Cl)",
+            "note": 42,
+            "offsetMs": 0,
+            "timeMs": 4665,
+            "measureIndex": 1,
+            "pos": 48,
+            "expected": true
+        },
+        {
+            "rating": "good",
+            "pad": "Hi-Hat (Cl)",
+            "note": 42,
+            "offsetMs": 46,
+            "timeMs": 4921,
+            "measureIndex": 1,
+            "pos": 60,
+            "expected": true
+        },
+        {
+            "rating": "perfect",
+            "pad": "Snare",
+            "note": 38,
+            "offsetMs": 28,
+            "timeMs": 5278,
+            "measureIndex": 1,
+            "pos": 72,
+            "expected": true
+        },
+        {
+            "rating": "skipped",
+            "pad": "Hi-Hat (Cl)",
+            "note": 42,
+            "offsetMs": 0,
+            "timeMs": 5369,
+            "measureIndex": 1,
+            "pos": 72,
+            "expected": true
+        },
+        {
+            "rating": "good",
+            "pad": "Hi-Hat (Cl)",
+            "note": 42,
+            "offsetMs": 53,
+            "timeMs": 5678,
+            "measureIndex": 1,
+            "pos": 84,
+            "expected": true
+        },
+        {
+            "rating": "skipped",
+            "pad": "Hi-Hat (Cl)",
+            "note": 42,
+            "offsetMs": 0,
+            "timeMs": 6169,
+            "measureIndex": 0,
+            "pos": 0,
+            "expected": true
+        },
+        {
+            "rating": "skipped",
+            "pad": "Kick",
+            "note": 36,
+            "offsetMs": 0,
+            "timeMs": 6169,
+            "measureIndex": 0,
+            "pos": 0,
+            "expected": true
+        },
+        {
+            "rating": "skipped",
+            "pad": "Hi-Hat (Cl)",
+            "note": 42,
+            "offsetMs": 0,
+            "timeMs": 6467,
+            "measureIndex": 0,
+            "pos": 12,
+            "expected": true
+        },
+        {
+            "rating": "skipped",
+            "pad": "Hi-Hat (Cl)",
+            "note": 42,
+            "offsetMs": 0,
+            "timeMs": 6867,
+            "measureIndex": 0,
+            "pos": 24,
+            "expected": true
+        },
+        {
+            "rating": "skipped",
+            "pad": "Snare",
+            "note": 38,
+            "offsetMs": 0,
+            "timeMs": 6867,
+            "measureIndex": 0,
+            "pos": 24,
+            "expected": true
+        }
+    ],
+    "rawLogText": "=========================================\n DOB GYAKORLÁS — ÉLŐ LEÜTÉSEK LOG\n Dátum: 2026. 10. 30. 17:24:18  (UTC: 2026-10-30T17:24:18Z)\n Kotta: Money_Beat_Boom_Schmack\n BPM: 80 => 82\n=========================================\n\n[00019 ms] Hangszer: Kick | Értékelés: PONTOS | Eltérés: +19 ms\n[00169 ms] Hangszer: Hi-Hat (Cl) | Értékelés: KIHAGYOTT | Eltérés: -\n[00414 ms] Hangszer: Hi-Hat (Cl) | Értékelés: JÓ | Eltérés: +39 ms\n[00803 ms] Hangszer: Snare | Értékelés: JÓ | Eltérés: +53 ms\n[00867 ms] Hangszer: Hi-Hat (Cl) | Értékelés: KIHAGYOTT | Eltérés: -\n[01214 ms] Hangszer: Hi-Hat (Cl) | Értékelés: PONTATLAN | Eltérés: +89 ms\n[01598 ms] Hangszer: Kick | Értékelés: PONTATLAN | Eltérés: +98 ms\n[01667 ms] Hangszer: Hi-Hat (Cl) | Értékelés: KIHAGYOTT | Eltérés: -\n[01966 ms] Hangszer: Hi-Hat (Cl) | Értékelés: PONTATLAN | Eltérés: +91 ms\n[02297 ms] Hangszer: Snare | Értékelés: JÓ | Eltérés: +47 ms\n[02323 ms] Hangszer: Hi-Hat (Cl) | Értékelés: JÓ | Eltérés: +73 ms\n[02675 ms] Hangszer: Hi-Hat (Cl) | Értékelés: JÓ | Eltérés: +50 ms\n[03054 ms] Hangszer: Kick | Értékelés: JÓ | Eltérés: +54 ms\n[03166 ms] Hangszer: Hi-Hat (Cl) | Értékelés: KIHAGYOTT | Eltérés: -\n[03443 ms] Hangszer: Hi-Hat (Cl) | Értékelés: JÓ | Eltérés: +68 ms\n[03806 ms] Hangszer: Snare | Értékelés: JÓ | Eltérés: +56 ms\n[03865 ms] Hangszer: Hi-Hat (Cl) | Értékelés: KIHAGYOTT | Eltérés: -\n[04174 ms] Hangszer: Hi-Hat (Cl) | Értékelés: JÓ | Eltérés: +49 ms\n[04542 ms] Hangszer: Kick | Értékelés: JÓ | Eltérés: +42 ms\n[04665 ms] Hangszer: Hi-Hat (Cl) | Értékelés: KIHAGYOTT | Eltérés: -\n[04921 ms] Hangszer: Hi-Hat (Cl) | Értékelés: JÓ | Eltérés: +46 ms\n[05278 ms] Hangszer: Snare | Értékelés: PONTOS | Eltérés: +28 ms\n[05369 ms] Hangszer: Hi-Hat (Cl) | Értékelés: KIHAGYOTT | Eltérés: -\n[05678 ms] Hangszer: Hi-Hat (Cl) | Értékelés: JÓ | Eltérés: +53 ms\n[06169 ms] Hangszer: Hi-Hat (Cl) | Értékelés: KIHAGYOTT | Eltérés: -\n[06169 ms] Hangszer: Kick | Értékelés: KIHAGYOTT | Eltérés: -\n[06467 ms] Hangszer: Hi-Hat (Cl) | Értékelés: KIHAGYOTT | Eltérés: -\n[06867 ms] Hangszer: Hi-Hat (Cl) | Értékelés: KIHAGYOTT | Eltérés: -\n[06867 ms] Hangszer: Snare | Értékelés: KIHAGYOTT | Eltérés: -\n\n-----------------------------------------\n Elvárt: 29 ütés | Leütött: 17 | Kihagyott: 12\n Pontosság: 82% | Össz. pontosság: 48%\n Átlag eltérés: 56.2 ms | Legnagyobb: 98 ms\n 🟢 Pontos: 2 | 🟡 Jó: 12 | 🔴 Pontatlan: 3 | ⚪ Mellé: 0 | ⏭️ Kihagyott: 12\n=========================================\n"
+}

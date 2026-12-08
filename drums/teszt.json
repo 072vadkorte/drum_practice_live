@@ -1,0 +1,8 @@
+{
+  "kitName": "teszt (billentyu-szimulacio)",
+  "note": "TESZT FAJL — a dinamikus BPM tesztelesehez. A megadott billentyu leutese ugyanugy hat, mintha a dobon az adott MIDI-jel szolalt volna meg. Teszt utan torolheto.",
+  "instrumentKeys": [
+    { "midi": 38, "key": "a", "label": "Snare" },
+    { "midi": 42, "key": "k", "label": "Hi-Hat (Cl)" }
+  ]
+}

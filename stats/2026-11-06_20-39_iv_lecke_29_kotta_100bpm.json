@@ -1,0 +1,228 @@
+{
+    "summary": {
+        "filename": "2026-11-06_20-39_iv_lecke_29_kotta_100bpm.json",
+        "logFilename": "2026-11-06_20-39_iv_lecke_29_kotta_100bpm.log",
+        "timestamp": "2026-11-06T20:39:13Z",
+        "scoreTitle": "IV_Lecke_29_kotta",
+        "startBpm": 100,
+        "endBpm": 100,
+        "bpm": 100,
+        "durationSec": 4.6,
+        "totalHits": 0,
+        "perfectHits": 0,
+        "goodHits": 0,
+        "offHits": 0,
+        "strayHits": 0,
+        "expectedHits": 20,
+        "skippedHits": 20,
+        "accuracyPercent": 0,
+        "accuracyExpectedPercent": 0,
+        "avgOffsetMs": 0,
+        "maxOffsetMs": 0,
+        "bpmChanges": 0,
+        "bpmChangesList": []
+    },
+    "hits": [
+        {
+            "rating": "skipped",
+            "pad": "Snare",
+            "note": 38,
+            "offsetMs": 0,
+            "timeMs": 159,
+            "measureIndex": 0,
+            "pos": 0,
+            "expected": true
+        },
+        {
+            "rating": "skipped",
+            "pad": "Snare",
+            "note": 38,
+            "offsetMs": 0,
+            "timeMs": 369,
+            "measureIndex": 0,
+            "pos": 6,
+            "expected": true
+        },
+        {
+            "rating": "skipped",
+            "pad": "Snare",
+            "note": 38,
+            "offsetMs": 0,
+            "timeMs": 471,
+            "measureIndex": 0,
+            "pos": 12,
+            "expected": true
+        },
+        {
+            "rating": "skipped",
+            "pad": "Snare",
+            "note": 38,
+            "offsetMs": 0,
+            "timeMs": 671,
+            "measureIndex": 0,
+            "pos": 18,
+            "expected": true
+        },
+        {
+            "rating": "skipped",
+            "pad": "Snare",
+            "note": 38,
+            "offsetMs": 0,
+            "timeMs": 1071,
+            "measureIndex": 0,
+            "pos": 36,
+            "expected": true
+        },
+        {
+            "rating": "skipped",
+            "pad": "Snare",
+            "note": 38,
+            "offsetMs": 0,
+            "timeMs": 1380,
+            "measureIndex": 0,
+            "pos": 48,
+            "expected": true
+        },
+        {
+            "rating": "skipped",
+            "pad": "Snare",
+            "note": 38,
+            "offsetMs": 0,
+            "timeMs": 1580,
+            "measureIndex": 0,
+            "pos": 54,
+            "expected": true
+        },
+        {
+            "rating": "skipped",
+            "pad": "Snare",
+            "note": 38,
+            "offsetMs": 0,
+            "timeMs": 1679,
+            "measureIndex": 0,
+            "pos": 60,
+            "expected": true
+        },
+        {
+            "rating": "skipped",
+            "pad": "Snare",
+            "note": 38,
+            "offsetMs": 0,
+            "timeMs": 1879,
+            "measureIndex": 0,
+            "pos": 66,
+            "expected": true
+        },
+        {
+            "rating": "skipped",
+            "pad": "Snare",
+            "note": 38,
+            "offsetMs": 0,
+            "timeMs": 2289,
+            "measureIndex": 0,
+            "pos": 84,
+            "expected": true
+        },
+        {
+            "rating": "skipped",
+            "pad": "Snare",
+            "note": 38,
+            "offsetMs": 0,
+            "timeMs": 2591,
+            "measureIndex": 1,
+            "pos": 0,
+            "expected": true
+        },
+        {
+            "rating": "skipped",
+            "pad": "Snare",
+            "note": 38,
+            "offsetMs": 0,
+            "timeMs": 2791,
+            "measureIndex": 1,
+            "pos": 6,
+            "expected": true
+        },
+        {
+            "rating": "skipped",
+            "pad": "Snare",
+            "note": 38,
+            "offsetMs": 0,
+            "timeMs": 2889,
+            "measureIndex": 1,
+            "pos": 12,
+            "expected": true
+        },
+        {
+            "rating": "skipped",
+            "pad": "Snare",
+            "note": 38,
+            "offsetMs": 0,
+            "timeMs": 3100,
+            "measureIndex": 1,
+            "pos": 18,
+            "expected": true
+        },
+        {
+            "rating": "skipped",
+            "pad": "Snare",
+            "note": 38,
+            "offsetMs": 0,
+            "timeMs": 3199,
+            "measureIndex": 1,
+            "pos": 24,
+            "expected": true
+        },
+        {
+            "rating": "skipped",
+            "pad": "Snare",
+            "note": 38,
+            "offsetMs": 0,
+            "timeMs": 3799,
+            "measureIndex": 1,
+            "pos": 48,
+            "expected": true
+        },
+        {
+            "rating": "skipped",
+            "pad": "Snare",
+            "note": 38,
+            "offsetMs": 0,
+            "timeMs": 3911,
+            "measureIndex": 1,
+            "pos": 54,
+            "expected": true
+        },
+        {
+            "rating": "skipped",
+            "pad": "Snare",
+            "note": 38,
+            "offsetMs": 0,
+            "timeMs": 4111,
+            "measureIndex": 1,
+            "pos": 60,
+            "expected": true
+        },
+        {
+            "rating": "skipped",
+            "pad": "Snare",
+            "note": 38,
+            "offsetMs": 0,
+            "timeMs": 4209,
+            "measureIndex": 1,
+            "pos": 66,
+            "expected": true
+        },
+        {
+            "rating": "skipped",
+            "pad": "Snare",
+            "note": 38,
+            "offsetMs": 0,
+            "timeMs": 4409,
+            "measureIndex": 1,
+            "pos": 72,
+            "expected": true
+        }
+    ],
+    "rawLogText": "=========================================\n DOB GYAKORLÁS — ÉLŐ LEÜTÉSEK LOG\n Dátum: 2026. 11. 06. 20:39:13  (UTC: 2026-11-06T20:39:13Z)\n Kotta: IV_Lecke_29_kotta\n BPM: 100 => 100\n=========================================\n\n[00159 ms] Hangszer: Snare | Értékelés: KIHAGYOTT | Eltérés: -\n[00369 ms] Hangszer: Snare | Értékelés: KIHAGYOTT | Eltérés: -\n[00471 ms] Hangszer: Snare | Értékelés: KIHAGYOTT | Eltérés: -\n[00671 ms] Hangszer: Snare | Értékelés: KIHAGYOTT | Eltérés: -\n[01071 ms] Hangszer: Snare | Értékelés: KIHAGYOTT | Eltérés: -\n[01380 ms] Hangszer: Snare | Értékelés: KIHAGYOTT | Eltérés: -\n[01580 ms] Hangszer: Snare | Értékelés: KIHAGYOTT | Eltérés: -\n[01679 ms] Hangszer: Snare | Értékelés: KIHAGYOTT | Eltérés: -\n[01879 ms] Hangszer: Snare | Értékelés: KIHAGYOTT | Eltérés: -\n[02289 ms] Hangszer: Snare | Értékelés: KIHAGYOTT | Eltérés: -\n[02591 ms] Hangszer: Snare | Értékelés: KIHAGYOTT | Eltérés: -\n[02791 ms] Hangszer: Snare | Értékelés: KIHAGYOTT | Eltérés: -\n[02889 ms] Hangszer: Snare | Értékelés: KIHAGYOTT | Eltérés: -\n[03100 ms] Hangszer: Snare | Értékelés: KIHAGYOTT | Eltérés: -\n[03199 ms] Hangszer: Snare | Értékelés: KIHAGYOTT | Eltérés: -\n[03799 ms] Hangszer: Snare | Értékelés: KIHAGYOTT | Eltérés: -\n[03911 ms] Hangszer: Snare | Értékelés: KIHAGYOTT | Eltérés: -\n[04111 ms] Hangszer: Snare | Értékelés: KIHAGYOTT | Eltérés: -\n[04209 ms] Hangszer: Snare | Értékelés: KIHAGYOTT | Eltérés: -\n[04409 ms] Hangszer: Snare | Értékelés: KIHAGYOTT | Eltérés: -\n\n-----------------------------------------\n Elvárt: 20 ütés | Leütött: 0 | Kihagyott: 20\n Pontosság: 0% | Össz. pontosság: 0%\n Átlag eltérés: 0 ms | Legnagyobb: 0 ms\n 🟢 Pontos: 0 | 🟡 Jó: 0 | 🔴 Pontatlan: 0 | ⚪ Kihagyott: 20\n=========================================\n"
+}

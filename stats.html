@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gyakorlási statisztikák</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📊</text></svg>">
+    <link rel="stylesheet" href="css/style.css?v=33">
+</head>
+<body>
+
+    <!-- LAPOZO FULEK: mind az 5 oldal, az AKTIV fulon `active` osztaly. -->
+    <div class="tab-bar">
+        <a href="index.html" class="tab">🥁 Gyakorló</a>
+        <a href="stats.html" class="tab active">📊 Statisztika</a>
+        <a href="scoresupload.html" class="tab">📤 Kotta feltöltő</a>
+        <a href="scores.html" class="tab">🎼 Kotta kezelő</a>
+        <a href="drums.html" class="tab">🥁 Dobkészlet</a>
+    </div>
+
+    <div class="container">
+
+        <div class="filter-row">
+            <input type="text" id="searchInput" class="search-input"
+                   placeholder="🔍 Keresés kotta neve vagy dátum alapján..." oninput="statsFilter()">
+            <span id="statsCount" class="stats-count"></span>
+        </div>
+
+        <div class="table-wrap">
+            <table id="statsTable">
+                <thead>
+                    <tr>
+                        <th onclick="statsSort('timestamp')">Dátum</th>
+                        <th onclick="statsSort('scoreTitle')">Kotta</th>
+                        <th onclick="statsSort('startBpm')">BPM</th>
+                        <th onclick="statsSort('durationSec')">Össz. idő</th>
+                        <th onclick="statsSort('accuracyPercent')">Pontosság</th>
+                        <th>Műveletek</th>
+                    </tr>
+                </thead>
+                <tbody id="statsBody">
+                    <tr><td colspan="6" class="empty-row">Betöltés...</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="log" id="consoleLog">Statisztikák betöltése...</div>
+    </div>
+
+    <!-- Részletek (hangszerenkénti bontás) -->
+    <div class="dialog-overlay" id="detailsDialog">
+        <div class="dialog-box dialog-box-wide">
+            <div class="dialog-title" id="detailsTitle">Részletek</div>
+            <div class="dialog-text" id="detailsSummary"></div>
+            <div id="padStatsList"></div>
+            <div class="dialog-buttons">
+                <button class="dialog-btn dialog-btn-no" onclick="statsCloseDialog()">Bezárás</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Log (a gyakorlás nyers naplója) — ugyanaz a modal-stílus, csak
+         a tartalom egyszerű log-sorok (monospace). -->
+    <div class="dialog-overlay" id="logDialog">
+        <div class="dialog-box dialog-box-wide">
+            <div class="dialog-title" id="logTitle">Log</div>
+            <pre id="logContent" class="log-view"></pre>
+            <div class="dialog-buttons">
+                <button class="dialog-btn dialog-btn-yes" onclick="statsPrintLog()">🖨️ Nyomtatás / PDF</button>
+                <button class="dialog-btn dialog-btn-no" onclick="statsCloseLog()">Bezárás</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="stats.js?v=6"></script>
+</body>
+</html>
