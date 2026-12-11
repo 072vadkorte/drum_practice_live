@@ -1,0 +1,11 @@
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+
+# PHP dependencies
+/vendor/
+
+# Local backups
+/backups/

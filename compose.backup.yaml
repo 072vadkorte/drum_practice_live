@@ -1,0 +1,14 @@
+services:
+  restic:
+    image: restic/restic:0.18.1
+    profiles:
+      - backup
+    volumes:
+      - ./backups:/backup-source:ro
+      - restic_repository:/repository
+    environment:
+      RESTIC_REPOSITORY: /repository
+      RESTIC_PASSWORD: ${RESTIC_PASSWORD:?Restic password required}
+
+volumes:
+  restic_repository:

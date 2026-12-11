@@ -1,0 +1,30 @@
+services:
+  nginx:
+    ports:
+      - "127.0.0.1:8080:80"
+    volumes:
+      - ./:/var/www/html:ro
+      - ./docker/nginx/default.conf:/etc/nginx/conf.d/default.conf:ro
+
+  php:
+    user: "1000:1000"
+    environment:
+      APP_ENV: development
+    volumes:
+      - ./:/var/www/html:ro
+      - ./drums:/var/www/html/drums:rw
+      - ./scores:/var/www/html/scores:rw
+      - ./stats:/var/www/html/stats:rw
+      - ./logs:/var/www/html/logs:rw
+      - ./docker/php/development.ini:/usr/local/etc/php/conf.d/99-development.ini:ro
+
+  mariadb:
+    ports:
+      - "127.0.0.1:3306:3306"
+    networks:
+      - backend
+      - db_access
+
+networks:
+  db_access:
+    driver: bridge

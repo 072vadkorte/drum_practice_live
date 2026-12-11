@@ -1,0 +1,10 @@
+services:
+  cron:
+    build:
+      context: ./docker/php
+    command: ["cron", "-f"]
+    volumes:
+      - ./docker/cron/crontab:/etc/cron.d/drum-practice:ro
+    networks:
+      - frontend
+      - backend
