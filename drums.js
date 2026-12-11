@@ -16,6 +16,10 @@
     // Egységes a scores.js-sel (es kesobb az index.js-sel).
     const ACTIVE_KIT_KEY = "drumActiveKit";
 
+    // A VEDETT alap-keszlet: NEM torolheto (sem a feluleten, sem a szerveren),
+    // es keszlet torlese eseten az app erre all at — igy mindig van ervenyes keszlet.
+    const DEFAULT_KIT = "default.json";
+
     // A KOZOS rajzolo (score-render.js) — a KINÉZET egy forrasa.
     const SR = window.ScoreRender;
 
@@ -49,7 +53,7 @@
     // egységesen a scores.js-sel.
     async function loadKitList(loadFirst) {
         try {
-            const r = await fetch("drums.php?action=list");
+            const r = await fetch("drums.php?action=list&t=" + Date.now());
             const files = await r.json();
             const select = document.getElementById("kitSelect");
             const prev = currentFileName || select.value;
@@ -571,6 +575,11 @@
         const sel = document.getElementById("kitSelect");
         const filename = sel.value;
         if (!filename || filename === "__NEW__") { alert("Válassz ki egy létező készletet!"); return; }
+        // A vedett alap-keszlet (default.json) NEM torolheto.
+        if (filename.toLowerCase() === DEFAULT_KIT) {
+            log("<span style='color:#ffcc00'>A " + DEFAULT_KIT + " (alap-készlet) nem törölhető.</span>");
+            return;
+        }
 
         const ok = await showDialog("Törlés", 'Biztosan törlöd a(z) "' + filename + '" készletet?', false, "", "Igen");
         if (ok !== true) return;
@@ -582,9 +591,17 @@
             try { data = await r.json(); } catch (e2) { data = null; }
             if (data && data.success) {
                 log("<b>Készlet törölve:</b> drums/" + esc(filename));
+                // Ha a torolt keszlet volt az aktiv, a Gyakorlo a vedett alap-keszletre all at.
+                try {
+                    if ((localStorage.getItem(ACTIVE_KIT_KEY) || "") === filename) {
+                        localStorage.setItem(ACTIVE_KIT_KEY, DEFAULT_KIT);
+                    }
+                } catch (e) {}
                 currentFileName = "";
-                await loadKitList(true);
-                document.getElementById("instrumentTableBody").innerHTML = "";
+                sel.value = "";
+                await loadKitList(false);            // legordulo frissitese
+                await loadKit(DEFAULT_KIT, false);   // atallas a vedett alap-keszletre
+                sel.value = DEFAULT_KIT;             // a legordulo is ezt mutassa
             } else {
                 // Reszletes hiba (a szerver diagnosztikaja is ide kerul).
                 log("<span style='color:red'>Hiba a törlésnél: " +

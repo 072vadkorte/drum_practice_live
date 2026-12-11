@@ -128,6 +128,12 @@ if ($action === 'delete') {
         echo json_encode(['success' => false, 'error' => 'Csak JSON keszlet torolheto.'], JSON_UNESCAPED_UNICODE);
         exit;
     }
+    // A default.json a VEDETT alap-keszlet — nem torolheto.
+    if (strtolower($filename) === 'default.json') {
+        http_response_code(403);
+        echo json_encode(['success' => false, 'error' => 'A default.json (alap-készlet) nem törölhető.'], JSON_UNESCAPED_UNICODE);
+        exit;
+    }
 
     $filepath = $drumsDir . $filename;
     if (!file_exists($filepath)) {
